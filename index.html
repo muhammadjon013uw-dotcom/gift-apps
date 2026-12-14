@@ -1,4 +1,31 @@
-<!DOCTYPE html>
+  <!-- SECRET ADMIN MODAL -->
+  <div class="modal" id="adminModal" onclick="closeAllModals()">
+    <div class="modal-box" onclick="event.stopPropagation()" style="border-color:var(--cyan);text-align:left;">
+      <div style="font-size:17px;font-weight:900;color:var(--cyan);text-align:center;margin-bottom:12px;">🛠 ADMIN PANEL</div>
+
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">💰 Balansga Stars qo‘shish:</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px;">
+        <button class="q-btn" onclick="adminAddBal(500)">+500 ⭐</button>
+        <button class="q-btn" onclick="adminAddBal(2500)">+2500 ⭐</button>
+        <button class="q-btn" onclick="adminAddBal(10000)">+10000 ⭐</button>
+      </div>
+
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">🍀 Yutuq rejimi (Omad):</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;">
+        <button class="q-btn" id="luckNormal" onclick="setAdminLuck(1)">Oddiy (1x)</button>
+        <button class="q-btn" id="luckGod" onclick="setAdminLuck(5)">VIP Omad (5x)</button>
+      </div>
+
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">🎟 Yangi promokod yaratish:</div>
+      <div style="display:flex;gap:6px;margin-bottom:12px;">
+        <input type="text" id="newPromoCode" class="promo-input" placeholder="KOD" style="padding:8px;font-size:12px;" />
+        <input type="number" id="newPromoVal" class="promo-input" placeholder="⭐" style="width:70px;padding:8px;font-size:12px;" />
+        <button class="promo-btn" onclick="adminCreatePromo()" style="padding:0 12px;">+</button>
+      </div>
+
+      <button class="btn-spin" onclick="closeAllModals()">Yopish</button>
+    </div>
+  </div><!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
