@@ -3,244 +3,143 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Giftory v4 — Cases & Upgrade</title>
+  <title>Giftory v5 — Neon Cases & Sound Upgrade</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #07090e;
-      --surface: #111520;
-      --surface-2: #192030;
+      --bg: #06080d;
+      --surface: #0f1420;
+      --surface-2: #182032;
       --gold: #fbbf24;
       --blue: #3b82f6;
       --purple: #a855f7;
+      --cyan: #06b6d4;
       --green: #10b981;
       --red: #ef4444;
       --text: #f8fafc;
       --muted: #64748b;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      padding: 12px 14px 92px; user-select: none; overflow-x: hidden;
-    }
+    body { margin: 0; background: radial-gradient(circle at top, #11192e 0%, var(--bg) 55%); color: var(--text); padding: 12px 14px 92px; user-select: none; overflow-x: hidden; }
 
     /* Live Drops */
-    .live-bar {
-      display: flex; align-items: center; gap: 8px; overflow: hidden;
-      background: var(--surface); padding: 7px 10px; border-radius: 12px;
-      margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.06);
-    }
-    .live-dot {
-      width: 8px; height: 8px; background: var(--green); border-radius: 50%;
-      box-shadow: 0 0 8px var(--green); flex-shrink: 0; animation: pulse 1.4s infinite;
-    }
+    .live-bar { display: flex; align-items: center; gap: 8px; overflow: hidden; background: rgba(15,20,32,0.85); padding: 7px 10px; border-radius: 12px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.06); }
+    .live-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 8px var(--green); flex-shrink: 0; animation: pulse 1.4s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
     .live-feed { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
     .live-feed::-webkit-scrollbar { display: none; }
-    .live-chip {
-      background: var(--surface-2); padding: 4px 9px; border-radius: 8px;
-      font-size: 11px; white-space: nowrap; border-left: 2px solid var(--gold);
-    }
+    .live-chip { background: var(--surface-2); padding: 4px 9px; border-radius: 8px; font-size: 11px; white-space: nowrap; border-left: 2px solid var(--gold); }
 
     /* Header */
-    .header {
-      display: flex; justify-content: space-between; align-items: center;
-      background: linear-gradient(135deg, #151b2b, #0e121d);
-      padding: 11px 14px; border-radius: 16px; margin-bottom: 14px;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
+    .header { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #151c2e, #0c101b); padding: 11px 14px; border-radius: 16px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.08); }
     .user-box { display: flex; align-items: center; gap: 10px; }
-    .avatar {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px;
-    }
-    .balance-pill {
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35);
-      padding: 6px 10px; border-radius: 12px; color: var(--gold); font-weight: 800; font-size: 14px;
-    }
-    .plus-btn {
-      background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #000; border: none;
-      border-radius: 8px; width: 24px; height: 24px; font-weight: 900; font-size: 16px;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
+    .avatar { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--blue), var(--purple)); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; }
+    .right-controls { display: flex; align-items: center; gap: 8px; }
+    .sound-btn { background: var(--surface-2); border: 1px solid rgba(255,255,255,0.1); color: #fff; width: 34px; height: 34px; border-radius: 11px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .balance-pill { display: flex; align-items: center; gap: 8px; background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35); padding: 6px 10px; border-radius: 12px; color: var(--gold); font-weight: 800; font-size: 14px; }
+    .plus-btn { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #000; border: none; border-radius: 8px; width: 24px; height: 24px; font-weight: 900; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
     /* Roulette */
-    .roulette-wrap {
-      position: relative; background: var(--surface); border-radius: 18px;
-      padding: 16px 0; margin-bottom: 16px; overflow: hidden;
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-    }
-    .pointer {
-      position: absolute; top: 0; bottom: 0; left: 50%; width: 3px;
-      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
-      z-index: 10; transform: translateX(-50%);
-    }
-    .pointer::after {
-      content: '▼'; position: absolute; top: 1px; left: 50%;
-      transform: translateX(-50%); color: var(--gold); font-size: 12px;
-    }
+    .roulette-wrap { position: relative; background: var(--surface); border-radius: 18px; padding: 16px 0; margin-bottom: 16px; overflow: hidden; border: 1px solid rgba(59, 130, 246, 0.3); box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+    .pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: linear-gradient(to bottom, transparent, var(--gold), transparent); z-index: 10; transform: translateX(-50%); }
+    .pointer::after { content: '▼'; position: absolute; top: 1px; left: 50%; transform: translateX(-50%); color: var(--gold); font-size: 12px; }
     .track { display: flex; gap: 10px; padding-left: 50%; will-change: transform; }
-    .slot {
-      min-width: 94px; height: 108px; background: var(--surface-2); border-radius: 14px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 8px; border-bottom: 3px solid #475569;
-    }
+    .slot { min-width: 94px; height: 108px; background: var(--surface-2); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; border-bottom: 3px solid #475569; }
     .slot.rare { border-bottom-color: var(--blue); background: linear-gradient(180deg, #192030, #152540); }
     .slot.epic { border-bottom-color: var(--purple); background: linear-gradient(180deg, #192030, #28193e); }
     .slot.legendary { border-bottom-color: var(--gold); background: linear-gradient(180deg, #261f12, #3a2b10); }
 
     /* Cases Grid */
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .case-card {
-      background: var(--surface); border-radius: 18px; padding: 13px;
-      text-align: center; border: 1px solid rgba(255,255,255,0.07);
-      position: relative; overflow: hidden;
-    }
+    .case-card { background: var(--surface); border-radius: 18px; padding: 13px; text-align: center; border: 1px solid rgba(255,255,255,0.07); position: relative; overflow: hidden; }
     .case-card.vip-border { border-color: rgba(251, 191, 36, 0.35); background: linear-gradient(180deg, #151926, #1a1714); }
-    .badge {
-      position: absolute; top: 9px; right: 9px; font-size: 9px; font-weight: 900;
-      padding: 3px 6px; border-radius: 6px; background: rgba(255,255,255,0.08); color: var(--gold);
-    }
-    .peek-btn {
-      position: absolute; top: 9px; left: 9px; font-size: 12px; background: rgba(255,255,255,0.07);
-      border: none; color: #cbd5e1; border-radius: 7px; padding: 3px 6px; cursor: pointer;
-    }
+    .badge { position: absolute; top: 9px; right: 9px; font-size: 9px; font-weight: 900; padding: 3px 6px; border-radius: 6px; background: rgba(255,255,255,0.08); color: var(--gold); }
+    .peek-btn { position: absolute; top: 9px; left: 9px; font-size: 12px; background: rgba(255,255,255,0.07); border: none; color: #cbd5e1; border-radius: 7px; padding: 3px 6px; cursor: pointer; }
     .case-img { font-size: 46px; margin: 10px 0 4px; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.6)); }
-    .btn-spin {
-      width: 100%; border: none; border-radius: 11px; padding: 10px;
-      font-weight: 800; font-size: 13px; color: #fff; cursor: pointer;
-      background: linear-gradient(135deg, #2563eb, #4f46e5); margin-top: 8px;
-    }
+    .btn-spin { width: 100%; border: none; border-radius: 11px; padding: 11px; font-weight: 800; font-size: 13px; color: #fff; cursor: pointer; background: linear-gradient(135deg, #2563eb, #4f46e5); margin-top: 8px; }
     .btn-spin:active { transform: scale(0.97); }
     .btn-spin.free { background: linear-gradient(135deg, #059669, #10b981); }
-    .btn-spin.epic { background: linear-gradient(135deg, #7c3aed, #c026d3); }
+    .btn-spin.epic { background: linear-gradient(135deg, #7c3aed, #c026d3); box-shadow: 0 6px 20px rgba(168,85,247,0.35); }
     .btn-spin.vip { background: linear-gradient(135deg, #d97706, #fbbf24); color: #000; }
 
-    /* UPGRADE SECTION */
+    /* MODERN UPGRADE STAGE */
     .upg-stage {
-      background: var(--surface); border-radius: 20px; padding: 16px;
-      border: 1px solid rgba(168, 85, 247, 0.3); margin-bottom: 14px;
+      background: radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.16), var(--surface) 70%);
+      border-radius: 22px; padding: 16px; border: 1px solid rgba(168, 85, 247, 0.35);
+      margin-bottom: 14px; box-shadow: 0 14px 35px rgba(0,0,0,0.5);
     }
-    .upg-slots {
-      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
-    }
+    .upg-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .mult-pill { background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.4); color: var(--cyan); font-size: 11px; font-weight: 900; padding: 4px 9px; border-radius: 8px; }
+    .upg-slots { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
     .upg-box {
-      background: var(--surface-2); border-radius: 16px; padding: 14px 8px;
+      background: rgba(24, 32, 50, 0.85); border-radius: 16px; padding: 12px 6px;
       text-align: center; border: 1px dashed rgba(255,255,255,0.2); min-height: 112px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: all 0.25s;
     }
-    .upg-box.filled { border-style: solid; border-color: var(--gold); }
-    .upg-wheel-wrap {
-      position: relative; width: 150px; height: 150px; margin: 16px auto 10px;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .upg-box.filled-from { border-style: solid; border-color: var(--purple); box-shadow: 0 0 18px rgba(168,85,247,0.25); }
+    .upg-box.filled-to { border-style: solid; border-color: var(--green); box-shadow: 0 0 18px rgba(16,185,129,0.25); }
+    .energy-beam { font-size: 20px; color: var(--gold); animation: floatX 1.5s infinite ease-in-out; }
+    @keyframes floatX { 0%,100% { transform: translateX(-2px); } 50% { transform: translateX(3px); } }
+
+    .upg-wheel-wrap { position: relative; width: 172px; height: 172px; margin: 16px auto 12px; display: flex; align-items: center; justify-content: center; }
+    .upg-ring-outer { position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.07); box-shadow: inset 0 0 20px rgba(0,0,0,0.8); }
     .upg-wheel {
       width: 100%; height: 100%; border-radius: 50%;
-      background: conic-gradient(var(--green) 0deg 180deg, #1e293b 180deg 360deg);
+      background: conic-gradient(var(--green) 0deg 180deg, #1a2234 180deg 360deg);
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
-      transition: transform 3.5s cubic-bezier(0.12, 0.85, 0.18, 1);
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.22);
+      will-change: transform;
     }
     .upg-inner {
-      width: 114px; height: 114px; border-radius: 50%; background: var(--surface);
+      width: 128px; height: 128px; border-radius: 50%;
+      background: radial-gradient(circle, #161d2e, #0b0f19);
+      border: 2px solid rgba(255,255,255,0.08);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
     }
-    .upg-arrow {
-      position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
-      color: var(--gold); font-size: 18px; z-index: 5; filter: drop-shadow(0 2px 4px #000);
-    }
-    .pick-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;
-    }
-    .pick-card {
-      background: var(--surface-2); border-radius: 12px; padding: 8px; text-align: center;
-      border: 1px solid rgba(255,255,255,0.06); cursor: pointer;
-    }
-    .pick-card.selected { border-color: var(--gold); background: rgba(251,191,36,0.12); }
+    .upg-arrow { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); color: var(--gold); font-size: 20px; z-index: 5; filter: drop-shadow(0 0 6px var(--gold)); }
 
-    /* Topup Grid */
+    .quick-mult-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .q-btn { background: var(--surface-2); border: 1px solid rgba(255,255,255,0.08); color: #cbd5e1; border-radius: 9px; padding: 6px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .q-btn:active { border-color: var(--cyan); color: var(--cyan); }
+
+    .pick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .pick-card { background: var(--surface-2); border-radius: 12px; padding: 8px; text-align: center; border: 1px solid rgba(255,255,255,0.06); cursor: pointer; transition: 0.15s; }
+    .pick-card.selected { border-color: var(--gold); background: rgba(251,191,36,0.14); transform: translateY(-2px); }
+
+    /* Topup, Profile & Inv */
     .topup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
-    .topup-opt {
-      background: var(--surface-2); border: 1px solid rgba(251,191,36,0.25);
-      border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; position: relative;
-    }
-    .bonus-tag {
-      position: absolute; top: -7px; right: 8px; background: var(--green);
-      color: #000; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 6px;
-    }
-
-    /* Promo & Profile */
-    .card-box {
-      background: var(--surface); border-radius: 18px; padding: 16px;
-      border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;
-    }
+    .topup-opt { background: var(--surface-2); border: 1px solid rgba(251,191,36,0.25); border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; position: relative; }
+    .bonus-tag { position: absolute; top: -7px; right: 8px; background: var(--green); color: #000; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 6px; }
+    .card-box { background: var(--surface); border-radius: 18px; padding: 16px; border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px; }
     .promo-row { display: flex; gap: 8px; margin-top: 10px; }
-    .promo-input {
-      flex: 1; background: var(--surface-2); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 11px; padding: 10px 12px; color: #fff; font-weight: 700;
-      text-transform: uppercase; outline: none; font-size: 13px;
-    }
-    .promo-btn {
-      background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #000; border: none;
-      border-radius: 11px; padding: 0 16px; font-weight: 900; font-size: 13px; cursor: pointer;
-    }
+    .promo-input { flex: 1; background: var(--surface-2); border: 1px solid rgba(255,255,255,0.12); border-radius: 11px; padding: 10px 12px; color: #fff; font-weight: 700; text-transform: uppercase; outline: none; font-size: 13px; }
+    .promo-btn { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #000; border: none; border-radius: 11px; padding: 0 16px; font-weight: 900; font-size: 13px; cursor: pointer; }
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
     .stat-item { background: var(--surface-2); padding: 10px 6px; border-radius: 12px; text-align: center; }
-
-    /* Inventory */
     .inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .inv-card {
-      background: var(--surface); border-radius: 14px; padding: 10px; text-align: center;
-      border: 1px solid rgba(255,255,255,0.07);
-    }
-    .mini-btn {
-      width: 100%; border: none; border-radius: 8px; padding: 6px; margin-top: 6px;
-      font-size: 11px; font-weight: 800; cursor: pointer;
-      background: rgba(251,191,36,0.18); color: var(--gold);
-    }
+    .inv-card { background: var(--surface); border-radius: 14px; padding: 10px; text-align: center; border: 1px solid rgba(255,255,255,0.07); }
+    .mini-btn { width: 100%; border: none; border-radius: 8px; padding: 6px; margin-top: 6px; font-size: 11px; font-weight: 800; cursor: pointer; background: rgba(251,191,36,0.18); color: var(--gold); }
 
-    /* Bottom Nav */
-    .nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(13, 17, 26, 0.96);
-      backdrop-filter: blur(12px); display: flex; justify-content: space-around;
-      padding: 10px 0 18px; border-top: 1px solid rgba(255,255,255,0.08); z-index: 50;
-    }
-    .nav-item {
-      background: none; border: none; color: var(--muted); font-size: 11px;
-      font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
-    }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(11, 15, 25, 0.96); backdrop-filter: blur(12px); display: flex; justify-content: space-around; padding: 10px 0 18px; border-top: 1px solid rgba(255,255,255,0.08); z-index: 50; }
+    .nav-item { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
     .nav-item.active { color: var(--gold); }
     .nav-icon { font-size: 20px; }
 
-    /* Modal */
-    .modal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
-      z-index: 100; align-items: center; justify-content: center; padding: 18px;
-    }
-    .modal-box {
-      background: var(--surface); border-radius: 22px; padding: 20px; width: 100%;
-      max-width: 350px; text-align: center; border: 1px solid rgba(251,191,36,0.3);
-      max-height: 85vh; overflow-y: auto;
-    }
-    .loot-row {
-      display: flex; justify-content: space-between; align-items: center;
-      background: var(--surface-2); padding: 8px 12px; border-radius: 10px; margin-bottom: 6px;
-    }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 100; align-items: center; justify-content: center; padding: 18px; }
+    .modal-box { background: var(--surface); border-radius: 22px; padding: 20px; width: 100%; max-width: 350px; text-align: center; border: 1px solid rgba(251,191,36,0.35); max-height: 85vh; overflow-y: auto; }
+    .loot-row { display: flex; justify-content: space-between; align-items: center; background: var(--surface-2); padding: 8px 12px; border-radius: 10px; margin-bottom: 6px; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
 
-  <!-- Live Drops -->
   <div class="live-bar">
     <div class="live-dot"></div>
     <div class="live-feed" id="liveFeed"></div>
   </div>
 
-  <!-- Header -->
   <div class="header">
     <div class="user-box" onclick="switchTab('profile', document.getElementById('nav-prof'))">
       <div class="avatar" id="avatarLetter">G</div>
@@ -249,9 +148,12 @@
         <div style="font-size:11px;color:var(--gold);" id="userRank">Lvl 1 • VIP</div>
       </div>
     </div>
-    <div class="balance-pill">
-      <span>⭐ <span id="bal">50</span></span>
-      <button class="plus-btn" onclick="openTopupModal()">+</button>
+    <div class="right-controls">
+      <button class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊</button>
+      <div class="balance-pill">
+        <span>⭐ <span id="bal">50</span></span>
+        <button class="plus-btn" onclick="openTopupModal()">+</button>
+      </div>
     </div>
   </div>
 
@@ -261,12 +163,10 @@
       <div class="pointer"></div>
       <div class="track" id="track"></div>
     </div>
-
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <div style="font-weight:800;font-size:15px;">🔥 Zamonaviy Keyslar</div>
       <div style="font-size:11px;color:var(--muted);">👁 — ichini ko‘rish</div>
     </div>
-
     <div class="grid">
       <div class="case-card">
         <button class="peek-btn" onclick="peekCase('free', 'Daily Box')">👁</button>
@@ -276,7 +176,6 @@
         <div style="font-size:11px;color:var(--muted);">Har 24 soatda 1 marta</div>
         <button class="btn-spin free" id="freeBtn" onclick="spin('free', 0)">Ochish • 0 ⭐</button>
       </div>
-
       <div class="case-card">
         <button class="peek-btn" onclick="peekCase('starter', 'Neon Starter')">👁</button>
         <span class="badge">TOP</span>
@@ -285,7 +184,6 @@
         <div style="font-size:11px;color:var(--muted);">150 ⭐ gacha sovg‘alar</div>
         <button class="btn-spin" onclick="spin('starter', 15)">Ochish • 15 ⭐</button>
       </div>
-
       <div class="case-card">
         <button class="peek-btn" onclick="peekCase('cyber', 'Cyber Punk')">👁</button>
         <span class="badge">NEW</span>
@@ -294,7 +192,6 @@
         <div style="font-size:11px;color:var(--muted);">300 ⭐ gacha yutuq</div>
         <button class="btn-spin" onclick="spin('cyber', 35)">Ochish • 35 ⭐</button>
       </div>
-
       <div class="case-card">
         <button class="peek-btn" onclick="peekCase('durov', 'Durov Vault')">👁</button>
         <span class="badge">RARE</span>
@@ -303,7 +200,6 @@
         <div style="font-size:11px;color:var(--muted);">Durov Cap & Watch</div>
         <button class="btn-spin epic" onclick="spin('durov', 75)">Ochish • 75 ⭐</button>
       </div>
-
       <div class="case-card vip-border">
         <button class="peek-btn" onclick="peekCase('pepe', 'Pepe Universe')">👁</button>
         <span class="badge">MYTHIC</span>
@@ -312,7 +208,6 @@
         <div style="font-size:11px;color:var(--muted);">Plush Pepe (600 ⭐)</div>
         <button class="btn-spin vip" onclick="spin('pepe', 150)">Ochish • 150 ⭐</button>
       </div>
-
       <div class="case-card vip-border">
         <button class="peek-btn" onclick="peekCase('royal', 'Royal Billionaire')">👁</button>
         <span class="badge">GOD TIER</span>
@@ -324,44 +219,54 @@
     </div>
   </div>
 
-  <!-- TAB 2: UPGRADE -->
+  <!-- TAB 2: MODERN UPGRADE -->
   <div id="tab-upgrade" class="hidden">
     <div class="upg-stage">
-      <div style="font-weight:900;font-size:16px;text-align:center;margin-bottom:12px;">⚡ Sovg‘ani Upgrade qilish</div>
+      <div class="upg-top">
+        <div style="font-weight:900;font-size:15px;">⚡ Neon Upgrade</div>
+        <div class="mult-pill" id="upgMult">0.0x</div>
+      </div>
 
       <div class="upg-slots">
         <div class="upg-box" id="upgFromBox">
           <div style="font-size:28px;">📥</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Sovg‘angizni tanlang</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Sovg‘angiz</div>
         </div>
-        <div style="font-size:20px;font-weight:900;color:var(--gold);">➔</div>
+        <div class="energy-beam">⚡➔</div>
         <div class="upg-box" id="upgToBox">
           <div style="font-size:28px;">🎯</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Maqsadni tanlang</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Maqsad</div>
         </div>
       </div>
 
       <div class="upg-wheel-wrap">
+        <div class="upg-ring-outer"></div>
         <div class="upg-arrow">▼</div>
         <div class="upg-wheel" id="upgWheel">
           <div class="upg-inner">
-            <div style="font-size:24px;font-weight:900;color:var(--green);" id="upgChance">0%</div>
-            <div style="font-size:10px;color:var(--muted);">IMKONIYAT</div>
+            <div style="font-size:26px;font-weight:900;color:var(--green);" id="upgChance">0%</div>
+            <div style="font-size:10px;color:var(--muted);letter-spacing:1px;">SHANS</div>
           </div>
         </div>
       </div>
 
+      <div class="quick-mult-row">
+        <button class="q-btn" onclick="autoPickMult(1.5)">1.5x</button>
+        <button class="q-btn" onclick="autoPickMult(2)">2x</button>
+        <button class="q-btn" onclick="autoPickMult(5)">5x</button>
+        <button class="q-btn" onclick="autoPickMult(10)">MAX</button>
+      </div>
+
       <div id="upgStatus" style="text-align:center;font-size:13px;font-weight:800;min-height:20px;margin-bottom:8px;"></div>
-      <button class="btn-spin epic" id="upgRunBtn" onclick="runUpgrade()">⚡ UPGRADE QILISH</button>
+      <button class="btn-spin epic" onclick="runUpgrade()">⚡ UPGRADE QILISH</button>
     </div>
 
     <div class="card-box">
-      <div style="font-weight:800;font-size:13px;margin-bottom:6px;">1️⃣ Inventaringizdan tanlang:</div>
+      <div style="font-weight:800;font-size:13px;margin-bottom:4px;">1️⃣ Inventaringizdan tanlang:</div>
       <div class="pick-grid" id="upgMyList"></div>
     </div>
-
     <div class="card-box">
-      <div style="font-weight:800;font-size:13px;margin-bottom:6px;">2️⃣ Qaysi sovg‘aga aylantiramiz?</div>
+      <div style="font-weight:800;font-size:13px;margin-bottom:4px;">2️⃣ Maqsad sovg‘asini tanlang:</div>
       <div class="pick-grid" id="upgTargetList"></div>
     </div>
   </div>
@@ -375,7 +280,7 @@
     <div class="inv-grid" id="invGrid"></div>
   </div>
 
-  <!-- TAB 4: PROFILE & PROMOCODE -->
+  <!-- TAB 4: PROFILE -->
   <div id="tab-profile" class="hidden">
     <div class="card-box">
       <div style="display:flex;align-items:center;gap:12px;">
@@ -386,80 +291,50 @@
         </div>
         <button onclick="openTopupModal()" style="background:var(--gold);color:#000;border:none;border-radius:10px;padding:8px 12px;font-weight:900;font-size:12px;">+ To‘ldirish</button>
       </div>
-
       <div class="stat-grid">
-        <div class="stat-item">
-          <div style="font-size:16px;font-weight:900;color:#fff;" id="statOpened">0</div>
-          <div style="font-size:10px;color:var(--muted);">Ochilgan keys</div>
-        </div>
-        <div class="stat-item">
-          <div style="font-size:16px;font-weight:900;color:var(--gold);" id="statBest">0 ⭐</div>
-          <div style="font-size:10px;color:var(--muted);">Eng katta yutuq</div>
-        </div>
-        <div class="stat-item">
-          <div style="font-size:16px;font-weight:900;color:var(--green);" id="statInv">0</div>
-          <div style="font-size:10px;color:var(--muted);">Sovg‘alar</div>
-        </div>
+        <div class="stat-item"><div style="font-size:16px;font-weight:900;color:#fff;" id="statOpened">0</div><div style="font-size:10px;color:var(--muted);">Ochilgan keys</div></div>
+        <div class="stat-item"><div style="font-size:16px;font-weight:900;color:var(--gold);" id="statBest">0 ⭐</div><div style="font-size:10px;color:var(--muted);">Eng katta yutuq</div></div>
+        <div class="stat-item"><div style="font-size:16px;font-weight:900;color:var(--green);" id="statInv">0</div><div style="font-size:10px;color:var(--muted);">Sovg‘alar</div></div>
       </div>
     </div>
-
     <div class="card-box">
       <div style="font-weight:800;font-size:15px;">🎟 Promokod kiritish</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:3px;">Maxsus kodni kiriting va bepul Stars oling</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;">Kodlar: <b>GIFTORY</b>, <b>START2026</b>, <b>PEPE777</b></div>
       <div class="promo-row">
-        <input type="text" id="promoInput" class="promo-input" placeholder="Masalan: GIFTORY" />
-        <button class="promo-btn" onclick="applyPromo()">Faollashtirish</button>
+        <input type="text" id="promoInput" class="promo-input" placeholder="Promokod yozing..." />
+        <button class="promo-btn" onclick="applyPromo()">OK</button>
       </div>
       <div id="promoMsg" style="font-size:12px;margin-top:8px;font-weight:700;"></div>
     </div>
-
     <div class="card-box">
       <div style="font-weight:800;font-size:15px;">👥 Do‘stlarni taklif qilish</div>
-      <div style="font-size:12px;color:var(--muted);margin:4px 0 10px;">Har bir taklif qilingan do‘st uchun <b>+25 ⭐</b> bonus beriladi!</div>
+      <div style="font-size:12px;color:var(--muted);margin:4px 0 10px;">Har bir taklif qilingan do‘st uchun <b>+25 ⭐</b> bonus!</div>
       <button class="btn-spin" onclick="shareInvite()">🔗 Do‘stga havola yuborish</button>
     </div>
   </div>
 
-  <!-- MODAL 1: TOPUP BALANCE -->
+  <!-- MODALS -->
   <div class="modal" id="topupModal" onclick="closeAllModals()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div style="font-size:18px;font-weight:900;">⭐ Balansni to‘ldirish</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Kerakli paketni tanlang</div>
       <div class="topup-grid">
-        <div class="topup-opt" onclick="buyStars(50)">
-          <div style="font-size:20px;font-weight:900;color:var(--gold);">50 ⭐</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Boshlang‘ich</div>
-        </div>
-        <div class="topup-opt" onclick="buyStars(165)">
-          <span class="bonus-tag">+15 BONUS</span>
-          <div style="font-size:20px;font-weight:900;color:var(--gold);">165 ⭐</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Ommabop</div>
-        </div>
-        <div class="topup-opt" onclick="buyStars(575)">
-          <span class="bonus-tag">+75 BONUS</span>
-          <div style="font-size:20px;font-weight:900;color:var(--gold);">575 ⭐</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Pro paket</div>
-        </div>
-        <div class="topup-opt" onclick="buyStars(1200)">
-          <span class="bonus-tag">+200 BONUS</span>
-          <div style="font-size:20px;font-weight:900;color:var(--gold);">1200 ⭐</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">VIP paket</div>
-        </div>
+        <div class="topup-opt" onclick="buyStars(50)"><div style="font-size:20px;font-weight:900;color:var(--gold);">50 ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">Boshlang‘ich</div></div>
+        <div class="topup-opt" onclick="buyStars(165)"><span class="bonus-tag">+15 BONUS</span><div style="font-size:20px;font-weight:900;color:var(--gold);">165 ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">Ommabop</div></div>
+        <div class="topup-opt" onclick="buyStars(575)"><span class="bonus-tag">+75 BONUS</span><div style="font-size:20px;font-weight:900;color:var(--gold);">575 ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">Pro paket</div></div>
+        <div class="topup-opt" onclick="buyStars(1200)"><span class="bonus-tag">+200 BONUS</span><div style="font-size:20px;font-weight:900;color:var(--gold);">1200 ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">VIP paket</div></div>
       </div>
       <button class="btn-spin free" onclick="closeAllModals()">Yopish</button>
     </div>
   </div>
 
-  <!-- MODAL 2: CASE CONTENTS -->
   <div class="modal" id="peekModal" onclick="closeAllModals()">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <div style="font-size:17px;font-weight:900;margin-bottom:10px;" id="peekTitle">Keys ichidagi sovg‘alar</div>
+      <div style="font-size:17px;font-weight:900;margin-bottom:10px;" id="peekTitle">Keys ichida</div>
       <div id="peekList"></div>
-      <button class="btn-spin" onclick="closeAllModals()" style="margin-top:10px;">Tushunarli</button>
+      <button class="btn-spin" onclick="closeAllModals()" style="margin-top:10px;">Yopish</button>
     </div>
   </div>
 
-  <!-- MODAL 3: WIN -->
   <div class="modal" id="winModal" onclick="closeAllModals()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div style="font-size:12px;color:var(--gold);font-weight:900;letter-spacing:1px;">🎉 TABRIKLAYMIZ!</div>
@@ -473,7 +348,6 @@
     </div>
   </div>
 
-  <!-- Bottom Nav -->
   <div class="nav">
     <button class="nav-item active" onclick="switchTab('cases', this)"><span class="nav-icon">🎰</span>Keyslar</button>
     <button class="nav-item" onclick="switchTab('upgrade', this)"><span class="nav-icon">⚡</span>Upgrade</button>
@@ -484,9 +358,7 @@
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) {
-      tg.ready();
-      tg.expand();
-      tg.setHeaderColor('#07090e');
+      tg.ready(); tg.expand(); tg.setHeaderColor('#06080d');
       const u = tg.initDataUnsafe?.user;
       if (u) {
         document.getElementById('userName').innerText = u.first_name;
@@ -498,399 +370,311 @@
       }
     }
 
-    let state = JSON.parse(localStorage.getItem('giftory_v4')) || {
-      bal: 50,
-      opened: 0,
-      best: 0,
-      inv: [],
-      usedPromos: [],
-      lastFree: 0
-    };
-    let spinning = false;
-    let upgFromIdx = null;
-    let upgTargetIdx = null;
-    let wheelAngle = 0;
+    /* WEB AUDIO ENGINE (NO EXTERNAL FILES NEEDED) */
+    let soundOn = true;
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundToggle').innerText = soundOn ? '🔊' : '🔇';
+      if (soundOn) playClick();
+    }
+    function playClick() {
+      if (!soundOn) return;
+      const ctx = getAudio(), osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(520, ctx.currentTime);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.05);
+    }
+    function playTick(pitch = 680) {
+      if (!soundOn) return;
+      const ctx = getAudio(), osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(pitch, ctx.currentTime);
+      gain.gain.setValueAtTime(0.11, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.045);
+    }
+    function playWin() {
+      if (!soundOn) return;
+      const ctx = getAudio(), notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.09);
+        gain.gain.setValueAtTime(0.16, ctx.currentTime + idx * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.09 + 0.35);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.09); osc.stop(ctx.currentTime + idx * 0.09 + 0.35);
+      });
+    }
+    function playLose() {
+      if (!soundOn) return;
+      const ctx = getAudio(), osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(280, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(95, ctx.currentTime + 0.45);
+      gain.gain.setValueAtTime(0.14, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.45);
+    }
+
+    let state = JSON.parse(localStorage.getItem('giftory_v5')) || { bal: 50, opened: 0, best: 0, inv: [], usedPromos: [], lastFree: 0 };
+    let spinning = false, upgFromIdx = null, upgTargetIdx = null, wheelAngle = 0;
 
     const PROMOS = { 'GIFTORY': 50, 'START2026': 100, 'PEPE777': 250 };
-
     const TARGET_GIFTS = [
-      { name: "Tort", emoji: "🎂", price: 25 },
-      { name: "Olmos", emoji: "💎", price: 65 },
-      { name: "Neon Skull", emoji: "💀", price: 120 },
-      { name: "Money Pot", emoji: "🍯", price: 150 },
-      { name: "Swiss Watch", emoji: "⌚", price: 240 },
-      { name: "Astral Shard", emoji: "🔮", price: 300 },
-      { name: "Durov Cap", emoji: "🧢", price: 450 },
-      { name: "Plush Pepe", emoji: "🐸", price: 600 },
+      { name: "Tort", emoji: "🎂", price: 25 }, { name: "Olmos", emoji: "💎", price: 65 },
+      { name: "Neon Skull", emoji: "💀", price: 120 }, { name: "Money Pot", emoji: "🍯", price: 150 },
+      { name: "Swiss Watch", emoji: "⌚", price: 240 }, { name: "Astral Shard", emoji: "🔮", price: 300 },
+      { name: "Durov Cap", emoji: "🧢", price: 450 }, { name: "Plush Pepe", emoji: "🐸", price: 600 },
       { name: "Golden Dragon", emoji: "🐉", price: 1500 }
     ];
-
     const POOLS = {
-      free: [
-        { name: "Yurakcha", emoji: "💝", price: 5, rarity: "common", w: 65 },
-        { name: "Ayiqcha", emoji: "🧸", price: 10, rarity: "rare", w: 25 },
-        { name: "Atirgul", emoji: "🌹", price: 25, rarity: "epic", w: 10 }
-      ],
-      starter: [
-        { name: "Ayiqcha", emoji: "🧸", price: 10, rarity: "common", w: 50 },
-        { name: "Tort", emoji: "🎂", price: 25, rarity: "rare", w: 32 },
-        { name: "Olmos", emoji: "💎", price: 65, rarity: "epic", w: 14 },
-        { name: "Money Pot", emoji: "🍯", price: 150, rarity: "legendary", w: 4 }
-      ],
-      cyber: [
-        { name: "Tort", emoji: "🎂", price: 25, rarity: "common", w: 48 },
-        { name: "Cyber Bot", emoji: "🤖", price: 55, rarity: "rare", w: 32 },
-        { name: "Neon Skull", emoji: "💀", price: 120, rarity: "epic", w: 15 },
-        { name: "Astral Shard", emoji: "🔮", price: 300, rarity: "legendary", w: 5 }
-      ],
-      durov: [
-        { name: "Olmos", emoji: "💎", price: 65, rarity: "common", w: 46 },
-        { name: "Uzuk", emoji: "💍", price: 120, rarity: "rare", w: 34 },
-        { name: "Swiss Watch", emoji: "⌚", price: 240, rarity: "epic", w: 15 },
-        { name: "Durov Cap", emoji: "🧢", price: 450, rarity: "legendary", w: 5 }
-      ],
-      pepe: [
-        { name: "Money Pot", emoji: "🍯", price: 150, rarity: "common", w: 45 },
-        { name: "Durov Cap", emoji: "🧢", price: 300, rarity: "rare", w: 35 },
-        { name: "Astral Shard", emoji: "🔮", price: 420, rarity: "epic", w: 15 },
-        { name: "Plush Pepe", emoji: "🐸", price: 600, rarity: "legendary", w: 5 }
-      ],
-      royal: [
-        { name: "Swiss Watch", emoji: "⌚", price: 240, rarity: "common", w: 45 },
-        { name: "Plush Pepe", emoji: "🐸", price: 600, rarity: "rare", w: 35 },
-        { name: "Royal Crown", emoji: "👑", price: 900, rarity: "epic", w: 15 },
-        { name: "Golden Dragon", emoji: "🐉", price: 1500, rarity: "legendary", w: 5 }
-      ]
+      free: [{ name: "Yurakcha", emoji: "💝", price: 5, rarity: "common", w: 65 }, { name: "Ayiqcha", emoji: "🧸", price: 10, rarity: "rare", w: 25 }, { name: "Atirgul", emoji: "🌹", price: 25, rarity: "epic", w: 10 }],
+      starter: [{ name: "Ayiqcha", emoji: "🧸", price: 10, rarity: "common", w: 50 }, { name: "Tort", emoji: "🎂", price: 25, rarity: "rare", w: 32 }, { name: "Olmos", emoji: "💎", price: 65, rarity: "epic", w: 14 }, { name: "Money Pot", emoji: "🍯", price: 150, rarity: "legendary", w: 4 }],
+      cyber: [{ name: "Tort", emoji: "🎂", price: 25, rarity: "common", w: 48 }, { name: "Cyber Bot", emoji: "🤖", price: 55, rarity: "rare", w: 32 }, { name: "Neon Skull", emoji: "💀", price: 120, rarity: "epic", w: 15 }, { name: "Astral Shard", emoji: "🔮", price: 300, rarity: "legendary", w: 5 }],
+      durov: [{ name: "Olmos", emoji: "💎", price: 65, rarity: "common", w: 46 }, { name: "Uzuk", emoji: "💍", price: 120, rarity: "rare", w: 34 }, { name: "Swiss Watch", emoji: "⌚", price: 240, rarity: "epic", w: 15 }, { name: "Durov Cap", emoji: "🧢", price: 450, rarity: "legendary", w: 5 }],
+      pepe: [{ name: "Money Pot", emoji: "🍯", price: 150, rarity: "common", w: 45 }, { name: "Durov Cap", emoji: "🧢", price: 300, rarity: "rare", w: 35 }, { name: "Astral Shard", emoji: "🔮", price: 420, rarity: "epic", w: 15 }, { name: "Plush Pepe", emoji: "🐸", price: 600, rarity: "legendary", w: 5 }],
+      royal: [{ name: "Swiss Watch", emoji: "⌚", price: 240, rarity: "common", w: 45 }, { name: "Plush Pepe", emoji: "🐸", price: 600, rarity: "rare", w: 35 }, { name: "Royal Crown", emoji: "👑", price: 900, rarity: "epic", w: 15 }, { name: "Golden Dragon", emoji: "🐉", price: 1500, rarity: "legendary", w: 5 }]
     };
 
     function save() {
-      localStorage.setItem('giftory_v4', JSON.stringify(state));
+      localStorage.setItem('giftory_v5', JSON.stringify(state));
       document.getElementById('bal').innerText = state.bal;
       document.getElementById('statOpened').innerText = state.opened;
       document.getElementById('statBest').innerText = state.best + ' ⭐';
       document.getElementById('statInv').innerText = state.inv.length;
       document.getElementById('invCount').innerText = state.inv.length;
-
-      const lvl = Math.floor(state.opened / 5) + 1;
-      document.getElementById('userRank').innerText = `Lvl ${lvl} • VIP`;
-      updateFreeBtn();
-      renderInv();
-      renderUpgradeLists();
+      document.getElementById('userRank').innerText = `Lvl ${Math.floor(state.opened / 5) + 1} • VIP`;
+      updateFreeBtn(); renderInv(); renderUpgradeLists();
     }
 
     function updateFreeBtn() {
-      const btn = document.getElementById('freeBtn');
-      const diff = 86400000 - (Date.now() - state.lastFree);
-      if (diff > 0) {
-        const hrs = Math.ceil(diff / 3600000);
-        btn.innerText = `⏳ ${hrs} soat qoldi`;
-        btn.style.opacity = '0.6';
-      } else {
-        btn.innerText = 'Ochish • 0 ⭐';
-        btn.style.opacity = '1';
-      }
+      const btn = document.getElementById('freeBtn'), diff = 86400000 - (Date.now() - state.lastFree);
+      if (diff > 0) { btn.innerText = `⏳ ${Math.ceil(diff / 3600000)} soat qoldi`; btn.style.opacity = '0.6'; }
+      else { btn.innerText = 'Ochish • 0 ⭐'; btn.style.opacity = '1'; }
     }
 
     function renderInv() {
       const box = document.getElementById('invGrid');
-      if (!state.inv.length) {
-        box.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);text-align:center;padding:35px;">Inventar bo‘sh. Keyslar ochib sovg‘a yuting!</div>';
-        return;
-      }
-      box.innerHTML = state.inv.map((g, i) => `
-        <div class="inv-card">
-          <div style="font-size:32px;">${g.emoji}</div>
-          <div style="font-size:11px;font-weight:800;margin-top:4px;">${g.name}</div>
-          <button class="mini-btn" onclick="sellOne(${i})">+${g.price} ⭐</button>
-        </div>
-      `).join('');
+      box.innerHTML = state.inv.length ? state.inv.map((g, i) => `
+        <div class="inv-card"><div style="font-size:32px;">${g.emoji}</div><div style="font-size:11px;font-weight:800;margin-top:4px;">${g.name}</div><button class="mini-btn" onclick="sellOne(${i})">+${g.price} ⭐</button></div>`).join('')
+        : '<div style="grid-column:1/-1;color:var(--muted);text-align:center;padding:35px;">Inventar bo‘sh. Keyslar ochib sovg‘a yuting!</div>';
     }
 
     /* UPGRADE LOGIC */
     function renderUpgradeLists() {
       const myBox = document.getElementById('upgMyList');
-      if (!state.inv.length) {
-        myBox.innerHTML = '<div style="grid-column:1/-1;font-size:12px;color:var(--muted);text-align:center;padding:12px;">Avval keys ochib sovg‘a yuting</div>';
-      } else {
-        myBox.innerHTML = state.inv.map((g, i) => `
-          <div class="pick-card ${upgFromIdx === i ? 'selected' : ''}" onclick="selectFrom(${i})">
-            <div style="font-size:24px;">${g.emoji}</div>
-            <div style="font-size:10px;font-weight:700;">${g.name}</div>
-            <div style="font-size:10px;color:var(--gold);font-weight:800;">${g.price} ⭐</div>
-          </div>
-        `).join('');
-      }
+      myBox.innerHTML = state.inv.length ? state.inv.map((g, i) => `
+        <div class="pick-card ${upgFromIdx === i ? 'selected' : ''}" onclick="selectFrom(${i})">
+          <div style="font-size:24px;">${g.emoji}</div><div style="font-size:10px;font-weight:700;">${g.name}</div><div style="font-size:10px;color:var(--gold);font-weight:800;">${g.price} ⭐</div>
+        </div>`).join('') : '<div style="grid-column:1/-1;font-size:12px;color:var(--muted);text-align:center;padding:12px;">Avval keys ochib sovg‘a yuting</div>';
 
-      const tBox = document.getElementById('upgTargetList');
-      tBox.innerHTML = TARGET_GIFTS.map((g, i) => `
+      document.getElementById('upgTargetList').innerHTML = TARGET_GIFTS.map((g, i) => `
         <div class="pick-card ${upgTargetIdx === i ? 'selected' : ''}" onclick="selectTarget(${i})">
-          <div style="font-size:24px;">${g.emoji}</div>
-          <div style="font-size:10px;font-weight:700;">${g.name}</div>
-          <div style="font-size:10px;color:var(--green);font-weight:800;">${g.price} ⭐</div>
-        </div>
-      `).join('');
-
+          <div style="font-size:24px;">${g.emoji}</div><div style="font-size:10px;font-weight:700;">${g.name}</div><div style="font-size:10px;color:var(--green);font-weight:800;">${g.price} ⭐</div>
+        </div>`).join('');
       updateUpgradeCalc();
     }
 
     function selectFrom(i) {
-      if (spinning) return;
-      upgFromIdx = i;
-      const g = state.inv[i];
-      const box = document.getElementById('upgFromBox');
-      box.classList.add('filled');
-      box.innerHTML = `<div style="font-size:32px;">${g.emoji}</div><div style="font-size:11px;font-weight:800;">${g.name}</div><div style="font-size:11px;color:var(--gold);">${g.price} ⭐</div>`;
+      if (spinning) return; playClick(); upgFromIdx = i; const g = state.inv[i];
+      const box = document.getElementById('upgFromBox'); box.classList.add('filled-from');
+      box.innerHTML = `<div style="font-size:34px;">${g.emoji}</div><div style="font-size:11px;font-weight:800;">${g.name}</div><div style="font-size:11px;color:var(--gold);font-weight:800;">${g.price} ⭐</div>`;
       renderUpgradeLists();
     }
 
     function selectTarget(i) {
-      if (spinning) return;
-      upgTargetIdx = i;
-      const g = TARGET_GIFTS[i];
-      const box = document.getElementById('upgToBox');
-      box.classList.add('filled');
-      box.innerHTML = `<div style="font-size:32px;">${g.emoji}</div><div style="font-size:11px;font-weight:800;">${g.name}</div><div style="font-size:11px;color:var(--green);">${g.price} ⭐</div>`;
+      if (spinning) return; playClick(); upgTargetIdx = i; const g = TARGET_GIFTS[i];
+      const box = document.getElementById('upgToBox'); box.classList.add('filled-to');
+      box.innerHTML = `<div style="font-size:34px;">${g.emoji}</div><div style="font-size:11px;font-weight:800;">${g.name}</div><div style="font-size:11px;color:var(--green);font-weight:800;">${g.price} ⭐</div>`;
       renderUpgradeLists();
+    }
+
+    function autoPickMult(mult) {
+      if (spinning || upgFromIdx === null || !state.inv[upgFromIdx]) { playClick(); return; }
+      const base = state.inv[upgFromIdx].price * mult;
+      let bestIdx = 0, minDiff = Infinity;
+      TARGET_GIFTS.forEach((g, idx) => {
+        if (g.price > state.inv[upgFromIdx].price) {
+          const d = Math.abs(g.price - base);
+          if (d < minDiff) { minDiff = d; bestIdx = idx; }
+        }
+      });
+      selectTarget(bestIdx);
     }
 
     function getUpgradeChance() {
       if (upgFromIdx === null || upgTargetIdx === null || !state.inv[upgFromIdx]) return 0;
-      const fromPrice = state.inv[upgFromIdx].price;
-      const toPrice = TARGET_GIFTS[upgTargetIdx].price;
-      if (toPrice <= fromPrice) return 0;
-      let chance = Math.round((fromPrice / toPrice) * 85);
-      return Math.max(5, Math.min(80, chance));
+      const f = state.inv[upgFromIdx].price, t = TARGET_GIFTS[upgTargetIdx].price;
+      return t <= f ? 0 : Math.max(5, Math.min(80, Math.round((f / t) * 85)));
     }
 
     function updateUpgradeCalc() {
-      const chance = getUpgradeChance();
-      document.getElementById('upgChance').innerText = chance + '%';
-      const deg = Math.round((chance / 100) * 360);
-      document.getElementById('upgWheel').style.background = `conic-gradient(var(--green) 0deg ${deg}deg, #1e293b ${deg}deg 360deg)`;
+      const c = getUpgradeChance();
+      document.getElementById('upgChance').innerText = c + '%';
+      const multEl = document.getElementById('upgMult');
+      if (c > 0) {
+        const m = (TARGET_GIFTS[upgTargetIdx].price / state.inv[upgFromIdx].price).toFixed(1);
+        multEl.innerText = m + 'x';
+      } else { multEl.innerText = '0.0x'; }
+      const deg = Math.round((c / 100) * 360);
+      document.getElementById('upgWheel').style.background = `conic-gradient(var(--green) 0deg ${deg}deg, #1a2234 ${deg}deg 360deg)`;
     }
 
     function runUpgrade() {
       if (spinning) return;
-      const status = document.getElementById('upgStatus');
-      if (upgFromIdx === null || upgTargetIdx === null || !state.inv[upgFromIdx]) {
-        status.style.color = 'var(--gold)';
-        status.innerText = '⚠️ Ikkala tomondan ham sovg‘a tanlang!';
-        return;
-      }
-      const chance = getUpgradeChance();
-      if (chance === 0) {
-        status.style.color = 'var(--red)';
-        status.innerText = '❌ Maqsad sovg‘asi qimmatroq bo‘lishi kerak!';
-        return;
-      }
+      const st = document.getElementById('upgStatus'), c = getUpgradeChance();
+      if (upgFromIdx === null || upgTargetIdx === null || !state.inv[upgFromIdx]) { playClick(); st.style.color = 'var(--gold)'; st.innerText = '⚠️ Ikkala tomondan ham sovg‘a tanlang!'; return; }
+      if (c === 0) { playClick(); st.style.color = 'var(--red)'; st.innerText = '❌ Maqsad sovg‘asi qimmatroq bo‘lishi kerak!'; return; }
 
-      spinning = true;
-      status.innerText = '';
-      const isWin = (Math.random() * 100) < chance;
-      const winLimitDeg = (chance / 100) * 360;
+      spinning = true; st.innerText = '';
+      const isWin = (Math.random() * 100) < c, lim = (c / 100) * 360;
+      const stop = isWin ? (360 - (Math.random() * (lim - 4) + 2)) : (360 - (lim + Math.random() * (360 - lim - 4) + 2));
 
-      // Wheel stops at top pointer (0 deg)
-      let targetStopAngle;
-      if (isWin) {
-        const greenSpot = Math.random() * (winLimitDeg - 4) + 2;
-        targetStopAngle = 360 - greenSpot;
-      } else {
-        const graySpot = winLimitDeg + Math.random() * (360 - winLimitDeg - 4) + 2;
-        targetStopAngle = 360 - graySpot;
+      const wheel = document.getElementById('upgWheel');
+      wheel.style.transition = 'transform 3.6s cubic-bezier(0.12, 0.88, 0.16, 1)';
+      wheelAngle += 1800 + (stop - (wheelAngle % 360));
+      wheel.style.transform = `rotate(${wheelAngle}deg)`;
+
+      // Realistic decelerating tick sound synced with wheel rotation
+      const startTime = performance.now();
+      const duration = 3550;
+      let lastStep = 0;
+      function tickLoop(now) {
+        const elapsed = now - startTime;
+        if (elapsed >= duration) return;
+        const p = elapsed / duration;
+        const ease = 1 - Math.pow(1 - p, 3);
+        const step = Math.floor(ease * 34);
+        if (step > lastStep) {
+          lastStep = step;
+          playTick(550 + p * 350);
+          if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+        }
+        requestAnimationFrame(tickLoop);
       }
-
-      wheelAngle += 1440 + (targetStopAngle - (wheelAngle % 360));
-      document.getElementById('upgWheel').style.transform = `rotate(${wheelAngle}deg)`;
+      requestAnimationFrame(tickLoop);
 
       setTimeout(() => {
         spinning = false;
-        const targetGift = { ...TARGET_GIFTS[upgTargetIdx] };
+        const winGift = { ...TARGET_GIFTS[upgTargetIdx] };
         state.inv.splice(upgFromIdx, 1);
 
         if (isWin) {
-          state.inv.unshift(targetGift);
-          if (targetGift.price > state.best) state.best = targetGift.price;
-          status.style.color = 'var(--green)';
-          status.innerText = `🎉 MUVAFFAQIYAT! ${targetGift.emoji} ${targetGift.name} yutdingiz!`;
+          playWin();
+          state.inv.unshift(winGift);
+          if (winGift.price > state.best) state.best = winGift.price;
+          st.style.color = 'var(--green)';
+          st.innerText = `🎉 MUVAFFAQIYAT! ${winGift.emoji} ${winGift.name} yutdingiz!`;
           if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
         } else {
-          status.style.color = 'var(--red)';
-          status.innerText = '💥 Afsus, upgrade o‘xshamadi!';
+          playLose();
+          st.style.color = 'var(--red)';
+          st.innerText = '💥 Afsus, upgrade o‘xshamadi!';
           if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
         }
 
         upgFromIdx = null;
-        document.getElementById('upgFromBox').classList.remove('filled');
-        document.getElementById('upgFromBox').innerHTML = '<div style="font-size:28px;">📥</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">Sovg‘angizni tanlang</div>';
+        const fBox = document.getElementById('upgFromBox');
+        fBox.classList.remove('filled-from');
+        fBox.innerHTML = '<div style="font-size:28px;">📥</div><div style="font-size:11px;color:var(--muted);margin-top:4px;">Sovg‘angiz</div>';
         save();
-      }, 3600);
+      }, 3650);
     }
 
     /* ROULETTE LOGIC */
     function pick(pool) {
-      const sum = pool.reduce((a, b) => a + b.w, 0);
-      let r = Math.random() * sum;
-      for (const item of pool) {
-        if (r < item.w) return item;
-        r -= item.w;
-      }
+      let r = Math.random() * pool.reduce((a, b) => a + b.w, 0);
+      for (const item of pool) { if (r < item.w) return item; r -= item.w; }
       return pool[0];
     }
 
     function buildTrack(pool, win, winIdx) {
-      const tr = document.getElementById('track');
-      tr.style.transition = 'none';
-      tr.style.transform = 'translateX(0px)';
+      const tr = document.getElementById('track'); tr.style.transition = 'none'; tr.style.transform = 'translateX(0px)';
       let html = '';
       for (let i = 0; i < 46; i++) {
         const g = i === winIdx ? win : pool[Math.floor(Math.random() * pool.length)];
-        html += `<div class="slot ${g.rarity}">
-          <div style="font-size:34px;">${g.emoji}</div>
-          <div style="font-size:11px;font-weight:700;margin-top:4px;">${g.name}</div>
-          <div style="font-size:10px;color:var(--gold);font-weight:800;">${g.price} ⭐</div>
-        </div>`;
+        html += `<div class="slot ${g.rarity}"><div style="font-size:34px;">${g.emoji}</div><div style="font-size:11px;font-weight:700;margin-top:4px;">${g.name}</div><div style="font-size:10px;color:var(--gold);font-weight:800;">${g.price} ⭐</div></div>`;
       }
       tr.innerHTML = html;
     }
 
     function spin(type, cost) {
       if (spinning) return;
-      if (type === 'free') {
-        if (Date.now() - state.lastFree < 86400000) return;
-        state.lastFree = Date.now();
-      } else {
-        if (state.bal < cost) { openTopupModal(); return; }
-        state.bal -= cost;
-      }
+      if (type === 'free') { if (Date.now() - state.lastFree < 86400000) return; state.lastFree = Date.now(); }
+      else { if (state.bal < cost) { openTopupModal(); return; } state.bal -= cost; }
 
-      spinning = true;
-      state.opened += 1;
-      save();
-
-      const pool = POOLS[type];
-      const winner = pick(pool);
-      const winIdx = 38;
+      spinning = true; state.opened += 1; save();
+      const pool = POOLS[type], winner = pick(pool), winIdx = 38;
       buildTrack(pool, winner, winIdx);
-
       setTimeout(() => {
         const tr = document.getElementById('track');
-        const offset = (winIdx * 104) + 47;
         tr.style.transition = 'transform 4s cubic-bezier(0.1, 0.88, 0.16, 1)';
-        tr.style.transform = `translateX(-${offset}px)`;
+        tr.style.transform = `translateX(-${(winIdx * 104) + 47}px)`;
       }, 40);
-
       setTimeout(() => {
-        spinning = false;
-        state.inv.unshift(winner);
-        if (winner.price > state.best) state.best = winner.price;
-        save();
+        spinning = false; state.inv.unshift(winner); if (winner.price > state.best) state.best = winner.price; save();
+        playWin();
         if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
         showWinModal(winner);
       }, 4150);
     }
 
     function peekCase(type, title) {
+      playClick();
       document.getElementById('peekTitle').innerText = title + ' ichida:';
       document.getElementById('peekList').innerHTML = POOLS[type].map(g => `
-        <div class="loot-row">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:22px;">${g.emoji}</span>
-            <span style="font-weight:700;font-size:13px;">${g.name}</span>
-          </div>
-          <div style="text-align:right;">
-            <div style="color:var(--gold);font-weight:800;font-size:12px;">${g.price} ⭐</div>
-            <div style="color:var(--muted);font-size:10px;">Ehtimol: ${g.w}%</div>
-          </div>
-        </div>
-      `).join('');
+        <div class="loot-row"><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:22px;">${g.emoji}</span><span style="font-weight:700;font-size:13px;">${g.name}</span></div>
+        <div style="text-align:right;"><div style="color:var(--gold);font-weight:800;font-size:12px;">${g.price} ⭐</div><div style="color:var(--muted);font-size:10px;">Ehtimol: ${g.w}%</div></div></div>`).join('');
       document.getElementById('peekModal').style.display = 'flex';
     }
 
     function applyPromo() {
-      const input = document.getElementById('promoInput');
-      const msg = document.getElementById('promoMsg');
-      const code = input.value.trim().toUpperCase();
+      const input = document.getElementById('promoInput'), msg = document.getElementById('promoMsg'), code = input.value.trim().toUpperCase();
       if (!code) return;
-      if (state.usedPromos.includes(code)) {
-        msg.style.color = 'var(--red)';
-        msg.innerText = '❌ Bu promokod allaqachon ishlatilgan!';
-        return;
-      }
+      if (state.usedPromos.includes(code)) { playLose(); msg.style.color = 'var(--red)'; msg.innerText = '❌ Bu promokod allaqachon ishlatilgan!'; return; }
       if (PROMOS[code]) {
-        const reward = PROMOS[code];
-        state.bal += reward;
-        state.usedPromos.push(code);
-        input.value = '';
-        save();
-        msg.style.color = 'var(--green)';
-        msg.innerText = `✅ Tabriklaymiz! +${reward} ⭐ balansingizga qo‘shildi!`;
-        if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-      } else {
-        msg.style.color = 'var(--red)';
-        msg.innerText = '❌ Noto‘g‘ri promokod!';
-      }
+        playWin(); state.bal += PROMOS[code]; state.usedPromos.push(code); input.value = ''; save();
+        msg.style.color = 'var(--green)'; msg.innerText = `✅ +${PROMOS[code]} ⭐ balansingizga qo‘shildi!`;
+      } else { playLose(); msg.style.color = 'var(--red)'; msg.innerText = '❌ Noto‘g‘ri promokod!'; }
     }
 
-    function openTopupModal() { document.getElementById('topupModal').style.display = 'flex'; }
-    function buyStars(amount) {
-      state.bal += amount;
-      save();
-      closeAllModals();
-      if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-    }
-
+    function openTopupModal() { playClick(); document.getElementById('topupModal').style.display = 'flex'; }
+    function buyStars(amount) { playWin(); state.bal += amount; save(); closeAllModals(); }
     function showWinModal(g) {
-      document.getElementById('winEmoji').innerText = g.emoji;
-      document.getElementById('winTitle').innerText = g.name;
+      document.getElementById('winEmoji').innerText = g.emoji; document.getElementById('winTitle').innerText = g.name;
       document.getElementById('winPrice').innerText = `Qiymati: ${g.price} ⭐`;
       document.getElementById('quickSellBtn').onclick = () => { sellOne(0); closeAllModals(); };
       document.getElementById('winModal').style.display = 'flex';
     }
-
-    function closeAllModals() {
-      ['topupModal', 'peekModal', 'winModal'].forEach(id => document.getElementById(id).style.display = 'none');
-    }
-
-    function sellOne(i) {
-      if (spinning) return;
-      state.bal += state.inv[i].price;
-      state.inv.splice(i, 1);
-      upgFromIdx = null;
-      save();
-    }
-    function sellAll() {
-      if (spinning) return;
-      state.bal += state.inv.reduce((s, g) => s + g.price, 0);
-      state.inv = [];
-      upgFromIdx = null;
-      save();
-    }
-
+    function closeAllModals() { ['topupModal', 'peekModal', 'winModal'].forEach(id => document.getElementById(id).style.display = 'none'); }
+    function sellOne(i) { if (spinning) return; playClick(); state.bal += state.inv[i].price; state.inv.splice(i, 1); upgFromIdx = null; save(); }
+    function sellAll() { if (spinning) return; playClick(); state.bal += state.inv.reduce((s, g) => s + g.price, 0); state.inv = []; upgFromIdx = null; save(); }
     function switchTab(name, el) {
-      if (spinning) return;
+      if (spinning) return; playClick();
       ['cases', 'upgrade', 'inv', 'profile'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
       document.getElementById('tab-' + name).classList.remove('hidden');
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       if (el) el.classList.add('active');
     }
-
     function shareInvite() {
       const link = 'https://t.me/Giftorys_bot?start=ref';
       if (tg) tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('🎁 Giftory — keyslar ochib noyob Telegram sovg‘alar yutib ol!')}`);
     }
 
-    // Live Drops
-    const fakeDrops = [
-      "Aziz 🐸 Plush Pepe", "Sardor 🧢 Durov Cap", "Madina 🐉 Royal Dragon",
-      "Bekzod 🔮 Astral Shard", "Jasur ⌚ Swiss Watch", "Nilufar 🍯 Money Pot"
-    ];
+    const fakeDrops = ["Aziz 🐸 Plush Pepe", "Sardor 🧢 Durov Cap", "Madina 🐉 Royal Dragon", "Bekzod 🔮 Astral Shard", "Jasur ⌚ Swiss Watch", "Nilufar 🍯 Money Pot"];
     setInterval(() => {
-      const feed = document.getElementById('liveFeed');
-      const chip = document.createElement('div');
-      chip.className = 'live-chip';
-      chip.innerText = fakeDrops[Math.floor(Math.random() * fakeDrops.length)];
-      feed.prepend(chip);
-      if (feed.children.length > 8) feed.lastChild.remove();
+      const feed = document.getElementById('liveFeed'), chip = document.createElement('div');
+      chip.className = 'live-chip'; chip.innerText = fakeDrops[Math.floor(Math.random() * fakeDrops.length)];
+      feed.prepend(chip); if (feed.children.length > 8) feed.lastChild.remove();
     }, 3000);
 
     buildTrack(POOLS.starter, POOLS.starter[0], 0);
