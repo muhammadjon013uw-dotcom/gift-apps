@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GiftsBattle Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181c26;
+      --accent: #f59e0b;
+      --blue: #3b82f6;
+      --text: #ffffff;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      padding: 16px; padding-bottom: 80px; user-select: none;
+    }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--card); padding: 12px 16px; border-radius: 16px; margin-bottom: 16px;
+    }
+    .user-info { font-weight: 700; font-size: 15px; }
+    .balance {
+      background: rgba(245, 158, 11, 0.15); color: var(--accent);
+      padding: 6px 12px; border-radius: 12px; font-weight: 800; font-size: 15px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .add-btn {
+      background: var(--accent); color: #000; border: none; border-radius: 8px;
+      width: 22px; height: 22px; font-weight: 900; cursor: pointer;
+    }
+    .roulette-box {
+      position: relative; background: var(--card); border-radius: 18px;
+      padding: 16px 0; overflow: hidden; margin-bottom: 18px;
+      border: 1px solid #262b38;
+    }
+    .pointer {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 3px;
+      background: var(--accent); z-index: 10; transform: translateX(-50%);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .track {
+      display: flex; gap: 10px; padding-left: 50%;
+      transition: transform 4s cubic-bezier(0.12, 0.85, 0.18, 1);
+    }
+    .item {
+      min-width: 96px; height: 110px; background: #212634; border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 8px; text-align: center; border-bottom: 3px solid #4b5563;
+    }
+    .item.rare { border-bottom-color: #3b82f6; }
+    .item.epic { border-bottom-color: #a855f7; }
+    .item.legendary { border-bottom-color: #f59e0b; background: #292218; }
+    .item-emoji { font-size: 34px; margin-bottom: 6px; }
+    .item-name { font-size: 11px; font-weight: 600; color: #e5e7eb; }
+    .item-price { font-size: 11px; color: var(--accent); font-weight: 700; margin-top: 2px; }
+
+    .section-title { font-size: 16px; font-weight: 700; margin: 14px 0 10px; }
+    .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .case-card {
+      background: var(--card); border-radius: 16px; padding: 14px;
+      text-align: center; border: 1px solid #262b38;
+    }
+    .case-icon { font-size: 42px; margin-bottom: 6px; }
+    .case-title { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+    .open-btn {
+      width: 100%; background: var(--blue); color: #fff; border: none;
+      padding: 10px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .open-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .open-btn.free { background: #10b981; }
+
+    .inventory { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .inv-item {
+      background: var(--card); border-radius: 14px; padding: 10px; text-align: center;
+      border: 1px solid #262b38;
+    }
+    .sell-btn {
+      margin-top: 6px; width: 100%; background: rgba(245,158,11,0.2); color: var(--accent);
+      border: none; border-radius: 8px; padding: 5px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="user-info" id="username">👤 O‘yinchi</div>
+    <div class="balance">
+      <span>⭐ <span id="balance">50</span></span>
+      <button class="add-btn" onclick="addDemoStars()">+</button>
+    </div>
+  </div>
+
+  <div class="roulette-box">
+    <div class="pointer"></div>
+    <div class="track" id="track"></div>
+  </div>
+
+  <div class="section-title">🎁 Keyslarni tanlang</div>
+  <div class="cases">
+    <div class="case-card">
+      <div class="case-icon">📦</div>
+      <div class="case-title">Bepul Keys</div>
+      <button class="open-btn free" id="btn-free" onclick="spinCase('free', 0)">Ochish (0 ⭐)</button>
+    </div>
+    <div class="case-card">
+      <div class="case-icon">💼</div>
+      <div class="case-title">Starter Case</div>
+      <button class="open-btn" id="btn-starter" onclick="spinCase('starter', 15)">Ochish (15 ⭐)</button>
+    </div>
+    <div class="case-card">
+      <div class="case-icon">🐸</div>
+      <div class="case-title">VIP Pepe Case</div>
+      <button class="open-btn" id="btn-vip" onclick="spinCase('vip', 50)">Ochish (50 ⭐)</button>
+    </div>
+  </div>
+
+  <div class="section-title">🎒 Mening inventarim</div>
+  <div class="inventory" id="inventory"></div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.expand();
+      const user = tg.initDataUnsafe?.user;
+      if (user) document.getElementById('username').innerText = '👤 ' + user.first_name;
+    }
+
+    let balance = 50;
+    let isSpinning = false;
+    let inventory = [];
+
+    const GIFTS = {
+      free: [
+        { name: "Yurakcha", emoji: "💝", price: 5, rarity: "common", weight: 60 },
+        { name: "Ayiqcha", emoji: "🧸", price: 10, rarity: "rare", weight: 30 },
+        { name: "Atirgul", emoji: "🌹", price: 15, rarity: "epic", weight: 10 }
+      ],
+      starter: [
+        { name: "Ayiqcha", emoji: "🧸", price: 10, rarity: "common", weight: 50 },
+        { name: "Tort", emoji: "🎂", price: 25, rarity: "rare", weight: 32 },
+        { name: "Olmos", emoji: "💎", price: 50, rarity: "epic", weight: 15 },
+        { name: "Money Pot", emoji: "🍯", price: 150, rarity: "legendary", weight: 3 }
+      ],
+      vip: [
+        { name: "Tort", emoji: "🎂", price: 25, rarity: "common", weight: 45 },
+        { name: "Olmos", emoji: "💎", price: 50, rarity: "rare", weight: 35 },
+        { name: "Durov Cap", emoji: "🧢", price: 200, rarity: "epic", weight: 15 },
+        { name: "Plush Pepe", emoji: "🐸", price: 500, rarity: "legendary", weight: 5 }
+      ]
+    };
+
+    function updateUI() {
+      document.getElementById('balance').innerText = balance;
+      const invEl = document.getElementById('inventory');
+      invEl.innerHTML = inventory.length === 0
+        ? '<div style="color:#9ca3af;font-size:13px;grid-column:1/-1;">Hozircha sovg‘alar yo‘q</div>'
+        : inventory.map((item, idx) => `
+          <div class="inv-item">
+            <div style="font-size:30px">${item.emoji}</div>
+            <div style="font-size:12px;font-weight:700">${item.name}</div>
+            <button class="sell-btn" onclick="sellItem(${idx})">Sotish +${item.price} ⭐</button>
+          </div>
+        `).join('');
+    }
+
+    function pickWeighted(items) {
+      const total = items.reduce((s, i) => s + i.weight, 0);
+      let r = Math.random() * total;
+      for (const item of items) {
+        if (r < item.weight) return item;
+        r -= item.weight;
+      }
+      return items[0];
+    }
+
+    function buildTrack(items, winner, winIndex) {
+      const track = document.getElementById('track');
+      track.style.transition = 'none';
+      track.style.transform = 'translateX(0px)';
+      let html = '';
+      for (let i = 0; i < 45; i++) {
+        const g = (i === winIndex) ? winner : items[Math.floor(Math.random() * items.length)];
+        html += `
+          <div class="item ${g.rarity}">
+            <div class="item-emoji">${g.emoji}</div>
+            <div class="item-name">${g.name}</div>
+            <div class="item-price">${g.price} ⭐</div>
+          </div>`;
+      }
+      track.innerHTML = html;
+    }
+
+    function spinCase(type, cost) {
+      if (isSpinning) return;
+      if (balance < cost) {
+        alert("Stars yetarli emas! Yuqoridagi '+' tugmasini bosing.");
+        return;
+      }
+      isSpinning = true;
+      balance -= cost;
+      updateUI();
+
+      const pool = GIFTS[type];
+      const winner = pickWeighted(pool);
+      const winIndex = 36;
+      buildTrack(pool, winner, winIndex);
+
+      setTimeout(() => {
+        const track = document.getElementById('track');
+        const itemWidth = 106; // 96px + 10px gap
+        const offset = (winIndex * itemWidth) + 48;
+        track.style.transition = 'transform 4s cubic-bezier(0.12, 0.85, 0.18, 1)';
+        track.style.transform = `translateX(-${offset}px)`;
+      }, 50);
+
+      setTimeout(() => {
+        isSpinning = false;
+        inventory.unshift(winner);
+        updateUI();
+        if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+      }, 4150);
+    }
+
+    function sellItem(index) {
+      const item = inventory[index];
+      balance += item.price;
+      inventory.splice(index, 1);
+      updateUI();
+    }
+
+    function addDemoStars() {
+      balance += 100;
+      updateUI();
+    }
+
+    buildTrack(GIFTS.starter, GIFTS.starter[0], 0);
+    updateUI();
+  </script>
+</body>
+</html>
