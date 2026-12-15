@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Giftory v8 — Neon Edition</title>
+<title>Giftory v9 — Neon Dock</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 }
 *{box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,.unb{font-family:'Unbounded',sans-serif}
-body{margin:0;background:radial-gradient(circle at 50% -10%,#16224a 0%,var(--bg) 62%);color:var(--text);padding:12px 14px 110px;user-select:none;overflow-x:hidden;min-height:100vh}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#16224a 0%,var(--bg) 62%);color:var(--text);padding:12px 14px 130px;user-select:none;overflow-x:hidden;min-height:100vh}
 #bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 body::before,body::after{content:'';position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(110px);z-index:-2;opacity:.4;pointer-events:none;animation:aurora 14s infinite alternate ease-in-out}
 body::before{background:#2563eb;top:-80px;left:-100px}
@@ -172,16 +172,30 @@ body::after{background:#9333ea;bottom:40px;right:-100px;animation-delay:-7s}
 @keyframes sold{to{opacity:0;transform:scale(.5) translateY(-20px)}}
 .mini-btn{width:100%;border:none;border-radius:9px;padding:6px;margin-top:6px;font-size:11px;font-weight:800;cursor:pointer;background:rgba(251,191,36,.18);color:var(--gold)}
 
-/* Nav */
-.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(9,13,24,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;justify-content:space-around;align-items:flex-end;padding:8px 10px 18px;border-top:1px solid rgba(255,255,255,.08);z-index:50}
-.nav-item{background:none;border:none;color:var(--muted);font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;position:relative;flex:1;padding:4px 0;transition:color .2s}
-.nav-item.active{color:#60a5fa}
-.nav-icon{font-size:19px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
-.nav-item.active .nav-icon{transform:translateY(-3px) scale(1.15)}
-.nav-item.center-btn{z-index:60;margin-top:-16px}
-.nav-icon-wrap{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#60a5fa);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(37,99,235,.55),inset 0 2px 2px rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.22);transform:translateY(-8px);transition:.25s;animation:navGlow 2.4s ease-in-out infinite}
-@keyframes navGlow{50%{box-shadow:0 6px 34px rgba(96,165,250,.85),inset 0 2px 2px rgba(255,255,255,.35)}}
-.nav-item.center-btn.active .nav-icon-wrap{transform:translateY(-11px) scale(1.07)}
+/* Nav — floating glass dock */
+.nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);height:70px;border-radius:30px;display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;padding:0 6px;background:linear-gradient(180deg,rgba(26,34,62,.82),rgba(9,13,25,.94));backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 44px rgba(0,0,0,.65),0 0 40px rgba(99,102,241,.12),inset 0 1px 1px rgba(255,255,255,.16);z-index:50;animation:dockIn .8s cubic-bezier(.2,.9,.2,1) .3s both}
+@keyframes dockIn{from{opacity:0;transform:translateY(90px) scale(.92)}to{opacity:1;transform:none}}
+.nav::before{content:'';position:absolute;left:14%;right:14%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(165,180,252,.9),transparent);pointer-events:none}
+.nav-lamp{position:absolute;top:-2px;left:0;width:48px;height:4px;border-radius:4px;background:linear-gradient(90deg,#60a5fa,#c084fc);box-shadow:0 0 18px 4px rgba(139,92,246,.7);transition:transform .5s cubic-bezier(.34,1.35,.5,1),opacity .3s;pointer-events:none}
+.nav-lamp::after{content:'';position:absolute;left:50%;top:4px;width:84px;height:52px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,rgba(139,92,246,.32),transparent 72%)}
+.nav-item{background:none;border:none;color:#7b88a6;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;position:relative;transition:color .25s;padding:0}
+.nav-item svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.34,1.56,.64,1),filter .3s}
+.nav-item:active svg{transform:scale(.85)}
+.nav-item.active{color:#fff}
+.nav-item.active svg{stroke:url(#navGrad);transform:translateY(-2px) scale(1.14);filter:drop-shadow(0 0 7px rgba(129,140,248,.85));animation:iconPop .55s cubic-bezier(.34,1.56,.64,1)}
+.nav-item.active .lbl{color:#c7d2fe}
+@keyframes iconPop{0%{transform:scale(.6) rotate(-14deg)}100%{transform:translateY(-2px) scale(1.14)}}
+.nav-item.center-btn{justify-content:flex-end;padding-bottom:9px;gap:4px;overflow:visible}
+.orb{position:relative;width:64px;height:64px;border-radius:50%;animation:orbBob 3.2s ease-in-out infinite;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes orbBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.orb::before,.orb::after{content:'';position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,#60a5fa,#a855f7,#ec4899,#fbbf24,#34d399,#60a5fa);animation:spinRing 4.5s linear infinite}
+.orb::after{filter:blur(16px);opacity:.55;z-index:-1}
+.orb-core{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 22%,#6d9bff,#2740b8 62%,#141a52);border:2px solid #0a0e1c;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 3px 6px rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.4)}
+.orb-core::after{content:'';position:absolute;top:6px;left:12px;width:22px;height:10px;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(3px)}
+.nav-item .orb svg{width:30px;height:30px;stroke:#fff !important;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5)) !important;transform:none !important;animation:none !important;position:relative;z-index:2}
+.nav-item.center-btn.active .orb{transform:scale(1.1)}
+.nav-item.center-btn .orb-core svg{animation:giftWiggle 3.6s ease-in-out infinite !important}
+@keyframes giftWiggle{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-12deg)}94%{transform:rotate(12deg)}97%{transform:rotate(-6deg)}}
 
 /* Modals */
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.84);backdrop-filter:blur(6px);z-index:100;align-items:center;justify-content:center;padding:18px;animation:fade .25s}
@@ -356,11 +370,22 @@ body::after{background:#9333ea;bottom:40px;right:-100px;animation-delay:-7s}
   </div>
 </div>
 
-<div class="nav">
-  <button class="nav-item" onclick="switchTab('upgrade', this)"><span class="nav-icon">⚡</span>Upgrade</button>
-  <button class="nav-item active center-btn" onclick="switchTab('cases', this)"><div class="nav-icon-wrap"><span class="nav-icon">🎰</span></div>Keyslar</button>
-  <button class="nav-item" onclick="switchTab('inv', this)"><span class="nav-icon">🎒</span>Inventar</button>
-  <button class="nav-item" id="nav-prof" onclick="switchTab('profile', this)"><span class="nav-icon">👤</span>Profil</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="navGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f0abfc"/></linearGradient></defs></svg>
+<div class="nav" id="navDock">
+  <div class="nav-lamp" id="navLamp"></div>
+  <button class="nav-item" onclick="switchTab('upgrade', this)">
+    <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l9.5-12H13z"/></svg><span class="lbl">Upgrade</span>
+  </button>
+  <button class="nav-item active center-btn" onclick="switchTab('cases', this)">
+    <div class="orb"><div class="orb-core"><svg viewBox="0 0 24 24"><rect x="3.5" y="10" width="17" height="11" rx="2.5"/><path d="M2.5 7.2A1.7 1.7 0 0 1 4.2 5.5h15.6a1.7 1.7 0 0 1 1.7 1.7V10h-19z"/><path d="M12 5.5V21"/><path d="M12 5.5C10.5 2 6.5 2.6 7 4.4c.4 1.4 3 1.1 5 1.1zm0 0c1.5-3.5 5.5-2.9 5-1.1-.4 1.4-3 1.1-5 1.1z"/></svg></div></div>
+    <span class="lbl">Keyslar</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('inv', this)">
+    <svg viewBox="0 0 24 24"><path d="M6.2 8h11.6l1 12.5a.8.8 0 0 1-.8.9H6a.8.8 0 0 1-.8-.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M9.5 13.2c.7 1 1.5 1.5 2.5 1.5s1.8-.5 2.5-1.5"/></svg><span class="lbl">Inventar</span>
+  </button>
+  <button class="nav-item" id="nav-prof" onclick="switchTab('profile', this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.2 21c.6-3.8 3.8-6 7.8-6s7.2 2.2 7.8 6"/></svg><span class="lbl">Profil</span>
+  </button>
 </div>
 
 <script>
@@ -688,7 +713,7 @@ function switchTab(name, el){
   if (spinning) return; playClick(); haptic();
   ['cases','upgrade','inv','profile'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
   const tab = document.getElementById('tab-' + name); tab.classList.remove('hidden'); tab.style.animation = 'none'; void tab.offsetWidth; tab.style.animation = '';
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); if (el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); if (el) el.classList.add('active'); moveNav(el);
 }
 function shareInvite(){
   const link = 'https://t.me/Giftorys_bot?start=ref';
@@ -700,9 +725,16 @@ const fakeDrops = ["Aziz 🐸 Plush Pepe","Sardor 🧢 Durov Cap","Madina 🐉 G
 function addDrop(){ const f = document.getElementById('liveFeed'), c = document.createElement('div'); c.className = 'live-chip'; c.innerText = fakeDrops[Math.floor(Math.random()*fakeDrops.length)]; f.prepend(c); if (f.children.length > 8) f.lastChild.remove(); }
 for (let i = 0; i < 4; i++) addDrop(); setInterval(addDrop, 3000);
 
+function moveNav(el){
+  el = el || document.querySelector('.nav-item.active'); const lamp = document.getElementById('navLamp'); if (!el || !lamp) return;
+  lamp.style.transform = `translateX(${el.offsetLeft + el.offsetWidth/2 - 24}px)`;
+  lamp.style.opacity = el.classList.contains('center-btn') ? 0 : 1;
+}
+addEventListener('resize', () => moveNav());
 renderCases();
 buildTrack(POOLS.starter, POOLS.starter[0], 0);
 save();
+moveNav();
 </script>
 </body>
 </html>
