@@ -835,3 +835,44 @@
   </script>
 </body>
 </html>
+<script>
+  (function fixGiftoryVisuals() {
+    const style = document.createElement('style');
+    style.innerHTML = `
+      .case-img-container {
+        height: 82px !important;
+        margin: 14px 0 6px !important;
+        background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 72%);
+        border-radius: 16px;
+      }
+      .case-img {
+        display: none !important;
+      }
+      .custom-3d-badge {
+        font-size: 46px;
+        line-height: 1;
+        filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+        animation: floatItem 3s ease-in-out infinite;
+      }
+      .case-title {
+        letter-spacing: -0.3px;
+      }
+      .btn-spin {
+        letter-spacing: 0.2px;
+      }
+    `;
+    document.head.appendChild(style);
+
+    const icons = ['🎁', '⚡', '👾', '🛡️', '🐸', '🐉'];
+    const cards = document.querySelectorAll('.case-card');
+    cards.forEach((card, idx) => {
+      const box = card.querySelector('.case-img-container');
+      if (box && !box.querySelector('.custom-3d-badge')) {
+        const badge = document.createElement('div');
+        badge.className = 'custom-3d-badge';
+        badge.innerText = icons[idx] || '🎁';
+        box.appendChild(badge);
+      }
+    });
+  })();
+</script>
