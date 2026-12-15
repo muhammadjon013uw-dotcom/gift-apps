@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Giftory v9 — Neon Dock</title>
+<title>Giftory v10 — Multilang</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,6 +211,11 @@ body::after{background:#9333ea;bottom:40px;right:-100px;animation-delay:-7s}
 .win-box>*:not(.win-rays){position:relative}
 .rar-label{display:inline-block;font-family:'Unbounded';font-size:9px;font-weight:900;padding:3px 10px;border-radius:20px;letter-spacing:1px;border:1px solid currentColor}
 
+.lang-opt{display:flex;align-items:center;gap:12px;width:100%;background:var(--surface-2);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:13px 14px;font-weight:800;font-size:14px;cursor:pointer;margin-bottom:8px;text-align:left;transition:.2s}
+.lang-opt span{font-size:24px}
+.lang-opt:active{transform:scale(.97)}
+.lang-opt.on{border-color:var(--gold);background:rgba(251,191,36,.12)}
+.lang-opt.on::after{content:'✓';margin-left:auto;color:var(--gold);font-size:16px}
 /* Toast + confetti */
 #toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);background:rgba(20,28,48,.96);border:1px solid rgba(255,255,255,.14);padding:11px 18px;border-radius:14px;font-weight:700;font-size:13px;z-index:1000;transition:transform .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 10px 30px rgba(0,0,0,.6);max-width:90vw;text-align:center}
 #toast.show{transform:translate(-50%,0)}
@@ -237,6 +242,7 @@ body::after{background:#9333ea;bottom:40px;right:-100px;animation-delay:-7s}
     </div>
   </div>
   <div class="right-controls">
+    <button class="sound-btn" id="langBtn" onclick="openLangModal()">🇺🇿</button>
     <button class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊</button>
     <div class="balance-pill"><span>⭐ <span id="bal">50</span></span><button class="plus-btn" onclick="openTopupModal()">+</button></div>
   </div>
@@ -246,8 +252,8 @@ body::after{background:#9333ea;bottom:40px;right:-100px;animation-delay:-7s}
 <div id="tab-cases" class="tab">
   <div class="roulette-wrap"><div class="pointer"></div><div class="track" id="track"></div></div>
   <div class="section-title">
-    <div style="font-weight:800;font-size:15px" class="unb">🔥 Premium Keyslar</div>
-    <div style="font-size:11px;color:var(--muted)">👁 — ichini ko‘rish</div>
+    <div style="font-weight:800;font-size:15px" class="unb" data-i18n="casesTitle">🔥 Premium Keyslar</div>
+    <div style="font-size:11px;color:var(--muted)" data-i18n="peekHint">👁 — ichini ko‘rish</div>
   </div>
   <div class="grid" id="caseGrid"></div>
 </div>
@@ -263,24 +269,24 @@ body::after{background:#9333ea;bottom:40px;right:-100px;animation-delay:-7s}
     </div>
     <div class="upg-wheel-wrap">
       <div class="upg-ring-outer"></div><div class="upg-arrow">▼</div>
-      <div class="upg-wheel" id="upgWheel"><div class="upg-inner"><div style="font-size:28px;font-weight:900;color:var(--green)" id="upgChance" class="unb">0%</div><div style="font-size:10px;color:var(--muted);letter-spacing:1px">SHANS</div></div></div>
+      <div class="upg-wheel" id="upgWheel"><div class="upg-inner"><div style="font-size:28px;font-weight:900;color:var(--green)" id="upgChance" class="unb">0%</div><div style="font-size:10px;color:var(--muted);letter-spacing:1px" data-i18n="chance">SHANS</div></div></div>
     </div>
     <div class="quick-mult-row">
       <button class="q-btn" onclick="autoPickMult(1.5)">1.5x</button><button class="q-btn" onclick="autoPickMult(2)">2x</button>
       <button class="q-btn" onclick="autoPickMult(5)">5x</button><button class="q-btn" onclick="autoPickMult(10)">MAX</button>
     </div>
     <div id="upgStatus" style="text-align:center;font-size:13px;font-weight:800;min-height:20px;margin-bottom:8px"></div>
-    <button class="btn-spin epic" onclick="runUpgrade()">⚡ UPGRADE QILISH</button>
+    <button class="btn-spin epic" onclick="runUpgrade()" data-i18n="upgBtn">⚡ UPGRADE QILISH</button>
   </div>
-  <div class="card-box"><div style="font-weight:800;font-size:13px">1️⃣ Inventaringizdan tanlang:</div><div class="pick-grid" id="upgMyList"></div></div>
-  <div class="card-box"><div style="font-weight:800;font-size:13px">2️⃣ Maqsad sovg‘asini tanlang:</div><div class="pick-grid" id="upgTargetList"></div></div>
+  <div class="card-box"><div style="font-weight:800;font-size:13px" data-i18n="pickFrom">1️⃣ Inventaringizdan tanlang:</div><div class="pick-grid" id="upgMyList"></div></div>
+  <div class="card-box"><div style="font-weight:800;font-size:13px" data-i18n="pickTo">2️⃣ Maqsad sovg‘asini tanlang:</div><div class="pick-grid" id="upgTargetList"></div></div>
 </div>
 
 <!-- INVENTORY -->
 <div id="tab-inv" class="tab hidden">
   <div class="section-title">
-    <div style="font-weight:800;font-size:16px" class="unb">🎒 Sovg‘alarim (<span id="invCount">0</span>)</div>
-    <button onclick="sellAll()" style="background:var(--surface-2);color:var(--gold);border:1px solid rgba(251,191,36,.3);padding:7px 11px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer">Hammasini sotish</button>
+    <div style="font-weight:800;font-size:16px" class="unb">🎒 <span data-i18n="invTitle">Sovg‘alarim</span> (<span id="invCount">0</span>)</div>
+    <button onclick="sellAll()" style="background:var(--surface-2);color:var(--gold);border:1px solid rgba(251,191,36,.3);padding:7px 11px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer" data-i18n="sellAll">Hammasini sotish</button>
   </div>
   <div class="inv-grid" id="invGrid"></div>
 </div>
@@ -291,24 +297,24 @@ body::after{background:#9333ea;bottom:40px;right:-100px;animation-delay:-7s}
     <div style="display:flex;align-items:center;gap:12px">
       <div class="avatar" style="width:52px;height:52px;font-size:22px" id="profAvatar">G</div>
       <div style="flex:1;min-width:0"><div style="font-weight:900;font-size:16px" id="profName" class="unb">O‘yinchi</div><div style="font-size:12px;color:var(--muted)" id="profId">ID: 77482910</div></div>
-      <button onclick="openTopupModal()" style="background:var(--gold);color:#000;border:none;border-radius:11px;padding:9px 12px;font-weight:900;font-size:12px;cursor:pointer">+ To‘ldirish</button>
+      <button onclick="openTopupModal()" style="background:var(--gold);color:#000;border:none;border-radius:11px;padding:9px 12px;font-weight:900;font-size:12px;cursor:pointer" data-i18n="topupBtn">+ To‘ldirish</button>
     </div>
     <div class="stat-grid">
-      <div class="stat-item"><div style="font-size:16px;font-weight:900" id="statOpened">0</div><div style="font-size:10px;color:var(--muted)">Ochilgan keys</div></div>
-      <div class="stat-item"><div style="font-size:16px;font-weight:900;color:var(--gold)" id="statBest">0 ⭐</div><div style="font-size:10px;color:var(--muted)">Eng katta yutuq</div></div>
-      <div class="stat-item"><div style="font-size:16px;font-weight:900;color:var(--green)" id="statInv">0</div><div style="font-size:10px;color:var(--muted)">Sovg‘alar</div></div>
+      <div class="stat-item"><div style="font-size:16px;font-weight:900" id="statOpened">0</div><div style="font-size:10px;color:var(--muted)" data-i18n="stOpened">Ochilgan keys</div></div>
+      <div class="stat-item"><div style="font-size:16px;font-weight:900;color:var(--gold)" id="statBest">0 ⭐</div><div style="font-size:10px;color:var(--muted)" data-i18n="stBest">Eng katta yutuq</div></div>
+      <div class="stat-item"><div style="font-size:16px;font-weight:900;color:var(--green)" id="statInv">0</div><div style="font-size:10px;color:var(--muted)" data-i18n="stGifts">Sovg‘alar</div></div>
     </div>
   </div>
   <div class="card-box">
-    <div style="font-weight:800;font-size:15px">🎟 Promokod</div>
-    <div style="font-size:12px;color:var(--muted);margin-top:3px">Kodlar: <b>GIFTORY</b>, <b>START2026</b>, <b>PEPE777</b></div>
-    <div class="promo-row"><input type="text" id="promoInput" class="promo-input" placeholder="Promokod yozing..." /><button class="promo-btn" onclick="applyPromo()">OK</button></div>
+    <div style="font-weight:800;font-size:15px" data-i18n="promoTitle">🎟 Promokod</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:3px"><span data-i18n="codes">Kodlar:</span> <b>GIFTORY</b>, <b>START2026</b>, <b>PEPE777</b></div>
+    <div class="promo-row"><input type="text" id="promoInput" class="promo-input" placeholder="Promokod yozing..." data-i18n-ph="promoPh" /><button class="promo-btn" onclick="applyPromo()">OK</button></div>
     <div id="promoMsg" style="font-size:12px;margin-top:8px;font-weight:700"></div>
   </div>
   <div class="card-box">
-    <div style="font-weight:800;font-size:15px">👥 Do‘stlarni taklif qilish</div>
-    <div style="font-size:12px;color:var(--muted);margin:4px 0 10px">Har bir do‘st uchun <b>+25 ⭐</b> bonus!</div>
-    <button class="btn-spin" onclick="shareInvite()">🔗 Do‘stga havola yuborish</button>
+    <div style="font-weight:800;font-size:15px" data-i18n="inviteTitle">👥 Do‘stlarni taklif qilish</div>
+    <div style="font-size:12px;color:var(--muted);margin:4px 0 10px" data-i18n="inviteDesc">Har bir do‘st uchun <b>+25 ⭐</b> bonus!</div>
+    <button class="btn-spin" onclick="shareInvite()" data-i18n="inviteBtn">🔗 Do‘stga havola yuborish</button>
   </div>
 </div>
 
@@ -330,20 +336,30 @@ body::after{background:#9333ea;bottom:40px;right:-100px;animation-delay:-7s}
       <input type="number" id="newPromoVal" class="promo-input" placeholder="⭐" style="width:70px;flex:none;padding:8px;font-size:12px" />
       <button class="promo-btn" onclick="adminCreatePromo()" style="padding:0 12px">+</button>
     </div>
-    <button class="btn-spin" onclick="closeAllModals()">Yopish</button>
+    <button class="btn-spin" onclick="closeAllModals()" data-i18n="close">Yopish</button>
+  </div>
+</div>
+
+<div class="modal" id="langModal" onclick="closeAllModals()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="font-size:18px;font-weight:900;margin-bottom:14px" class="unb" data-i18n="langTitle">🌐 Til</div>
+    <button class="lang-opt" data-l="uz" onclick="setLang('uz')"><span>🇺🇿</span>O‘zbekcha</button>
+    <button class="lang-opt" data-l="ru" onclick="setLang('ru')"><span>🇷🇺</span>Русский</button>
+    <button class="lang-opt" data-l="en" onclick="setLang('en')"><span>🇬🇧</span>English</button>
+    <button class="btn-spin" onclick="closeAllModals()" style="margin-top:8px" data-i18n="close">Yopish</button>
   </div>
 </div>
 
 <div class="modal" id="topupModal" onclick="closeAllModals()">
   <div class="modal-box" onclick="event.stopPropagation()">
-    <div style="font-size:18px;font-weight:900" class="unb">⭐ Balansni to‘ldirish</div>
+    <div style="font-size:18px;font-weight:900" class="unb" data-i18n="topupTitle">⭐ Balansni to‘ldirish</div>
     <div class="topup-grid">
-      <div class="topup-opt" onclick="buyStars(50)"><div style="font-size:20px;font-weight:900;color:var(--gold)">50 ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:4px">Boshlang‘ich</div></div>
-      <div class="topup-opt" onclick="buyStars(165)"><span class="bonus-tag">+15 BONUS</span><div style="font-size:20px;font-weight:900;color:var(--gold)">165 ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:4px">Ommabop</div></div>
-      <div class="topup-opt" onclick="buyStars(575)"><span class="bonus-tag">+75 BONUS</span><div style="font-size:20px;font-weight:900;color:var(--gold)">575 ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:4px">Pro paket</div></div>
-      <div class="topup-opt" onclick="buyStars(1200)"><span class="bonus-tag">+200 BONUS</span><div style="font-size:20px;font-weight:900;color:var(--gold)">1200 ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:4px">VIP paket</div></div>
+      <div class="topup-opt" onclick="buyStars(50)"><div style="font-size:20px;font-weight:900;color:var(--gold)">50 ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:4px" data-i18n="pk1">Boshlang‘ich</div></div>
+      <div class="topup-opt" onclick="buyStars(165)"><span class="bonus-tag">+15 <span data-i18n="bonus">BONUS</span></span><div style="font-size:20px;font-weight:900;color:var(--gold)">165 ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:4px" data-i18n="pk2">Ommabop</div></div>
+      <div class="topup-opt" onclick="buyStars(575)"><span class="bonus-tag">+75 <span data-i18n="bonus">BONUS</span></span><div style="font-size:20px;font-weight:900;color:var(--gold)">575 ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:4px" data-i18n="pk3">Pro paket</div></div>
+      <div class="topup-opt" onclick="buyStars(1200)"><span class="bonus-tag">+200 <span data-i18n="bonus">BONUS</span></span><div style="font-size:20px;font-weight:900;color:var(--gold)">1200 ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:4px" data-i18n="pk4">VIP paket</div></div>
     </div>
-    <button class="btn-spin free" onclick="closeAllModals()">Yopish</button>
+    <button class="btn-spin free" onclick="closeAllModals()" data-i18n="close">Yopish</button>
   </div>
 </div>
 
@@ -351,21 +367,21 @@ body::after{background:#9333ea;bottom:40px;right:-100px;animation-delay:-7s}
   <div class="modal-box" onclick="event.stopPropagation()">
     <div style="font-size:17px;font-weight:900;margin-bottom:12px" id="peekTitle" class="unb">Keys ichida</div>
     <div id="peekList"></div>
-    <button class="btn-spin" onclick="closeAllModals()" style="margin-top:10px">Yopish</button>
+    <button class="btn-spin" onclick="closeAllModals()" style="margin-top:10px" data-i18n="close">Yopish</button>
   </div>
 </div>
 
 <div class="modal" id="winModal" onclick="closeAllModals()">
   <div class="modal-box win-box" onclick="event.stopPropagation()" id="winBox">
     <div class="win-rays" id="winRays"></div>
-    <div style="font-size:12px;color:var(--gold);font-weight:900;letter-spacing:1px" class="unb">🎉 TABRIKLAYMIZ!</div>
+    <div style="font-size:12px;color:var(--gold);font-weight:900;letter-spacing:1px" class="unb" data-i18n="congrats">🎉 TABRIKLAYMIZ!</div>
     <div id="winEmoji" class="win-emoji">🐸</div>
     <div id="winTitle" style="font-size:21px;font-weight:900" class="unb">Plush Pepe</div>
     <div style="margin:8px 0"><span class="rar-label" id="winRar">LEGENDARY</span></div>
     <div id="winPrice" style="font-size:14px;color:var(--gold);margin:6px 0 16px;font-weight:800">Qiymati: 600 ⭐</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <button class="btn-spin free" onclick="closeAllModals()">Olib qolish</button>
-      <button class="btn-spin vip" id="quickSellBtn">Sotish</button>
+      <button class="btn-spin free" onclick="closeAllModals()" data-i18n="keep">Olib qolish</button>
+      <button class="btn-spin vip" id="quickSellBtn" data-i18n="sell">Sotish</button>
     </div>
   </div>
 </div>
@@ -374,17 +390,17 @@ body::after{background:#9333ea;bottom:40px;right:-100px;animation-delay:-7s}
 <div class="nav" id="navDock">
   <div class="nav-lamp" id="navLamp"></div>
   <button class="nav-item" onclick="switchTab('upgrade', this)">
-    <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l9.5-12H13z"/></svg><span class="lbl">Upgrade</span>
+    <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l9.5-12H13z"/></svg><span class="lbl" data-i18n="nUpg">Upgrade</span>
   </button>
   <button class="nav-item active center-btn" onclick="switchTab('cases', this)">
     <div class="orb"><div class="orb-core"><svg viewBox="0 0 24 24"><rect x="3.5" y="10" width="17" height="11" rx="2.5"/><path d="M2.5 7.2A1.7 1.7 0 0 1 4.2 5.5h15.6a1.7 1.7 0 0 1 1.7 1.7V10h-19z"/><path d="M12 5.5V21"/><path d="M12 5.5C10.5 2 6.5 2.6 7 4.4c.4 1.4 3 1.1 5 1.1zm0 0c1.5-3.5 5.5-2.9 5-1.1-.4 1.4-3 1.1-5 1.1z"/></svg></div></div>
-    <span class="lbl">Keyslar</span>
+    <span class="lbl" data-i18n="nCases">Keyslar</span>
   </button>
   <button class="nav-item" onclick="switchTab('inv', this)">
-    <svg viewBox="0 0 24 24"><path d="M6.2 8h11.6l1 12.5a.8.8 0 0 1-.8.9H6a.8.8 0 0 1-.8-.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M9.5 13.2c.7 1 1.5 1.5 2.5 1.5s1.8-.5 2.5-1.5"/></svg><span class="lbl">Inventar</span>
+    <svg viewBox="0 0 24 24"><path d="M6.2 8h11.6l1 12.5a.8.8 0 0 1-.8.9H6a.8.8 0 0 1-.8-.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M9.5 13.2c.7 1 1.5 1.5 2.5 1.5s1.8-.5 2.5-1.5"/></svg><span class="lbl" data-i18n="nInv">Inventar</span>
   </button>
   <button class="nav-item" id="nav-prof" onclick="switchTab('profile', this)">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.2 21c.6-3.8 3.8-6 7.8-6s7.2 2.2 7.8 6"/></svg><span class="lbl">Profil</span>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.2 21c.6-3.8 3.8-6 7.8-6s7.2 2.2 7.8 6"/></svg><span class="lbl" data-i18n="nProf">Profil</span>
   </button>
 </div>
 
@@ -404,6 +420,46 @@ if (tg) {
 }
 const haptic = (t='light') => { try { tg?.HapticFeedback?.impactOccurred(t); } catch(e){} };
 const hapticN = (t='success') => { try { tg?.HapticFeedback?.notificationOccurred(t); } catch(e){} };
+
+/* ---------- I18N ---------- */
+const I18N = {
+uz:{player:'O‘yinchi',casesTitle:'🔥 Premium Keyslar',peekHint:'👁 — ichini ko‘rish',chance:'SHANS',upgBtn:'⚡ UPGRADE QILISH',pickFrom:'1️⃣ Inventaringizdan tanlang:',pickTo:'2️⃣ Maqsad sovg‘asini tanlang:',invTitle:'Sovg‘alarim',sellAll:'Hammasini sotish',topupBtn:'+ To‘ldirish',stOpened:'Ochilgan keys',stBest:'Eng katta yutuq',stGifts:'Sovg‘alar',promoTitle:'🎟 Promokod',codes:'Kodlar:',promoPh:'Promokod yozing...',inviteTitle:'👥 Do‘stlarni taklif qilish',inviteDesc:'Har bir do‘st uchun <b>+25 ⭐</b> bonus!',inviteBtn:'🔗 Do‘stga havola yuborish',topupTitle:'⭐ Balansni to‘ldirish',pk1:'Boshlang‘ich',pk2:'Ommabop',pk3:'Pro paket',pk4:'VIP paket',bonus:'BONUS',close:'Yopish',congrats:'🎉 TABRIKLAYMIZ!',keep:'Olib qolish',sell:'Sotish',nUpg:'Upgrade',nCases:'Keyslar',nInv:'Inventar',nProf:'Profil',langTitle:'🌐 Til',b_BEPUL:'BEPUL',b_YANGI:'YANGI',top:'Top sovg‘a:',open:'Ochish',freeLeft:'⏳ {h}s {m}d qoldi',invEmpty:'Inventar bo‘sh.<br>Keyslar ochib sovg‘a yuting!',upgEmpty:'Avval keys ochib sovg‘a yuting',tPickFirst:'Avval inventardan sovg‘a tanlang',tNoHigher:'Bundan qimmatroq maqsad yo‘q',uBoth:'⚠️ Ikkala tomondan ham sovg‘a tanlang!',uHigher:'❌ Maqsad sovg‘asi qimmatroq bo‘lishi kerak!',uWin:'🎉 MUVAFFAQIYAT! {e} {n} yutdingiz!',uLose:'💥 Afsus, upgrade o‘xshamadi!',tNotReady:'⏳ Bepul keys hali tayyor emas',chanceW:'Ehtimol:',pUsed:'❌ Bu promokod allaqachon ishlatilgan!',pOk:'✅ +{n} ⭐ balansingizga qo‘shildi!',pBad:'❌ Noto‘g‘ri promokod!',tBal:'⭐ +{a} balansga qo‘shildi',value:'Qiymati: {p} ⭐',r_common:'ODDIY',r_rare:'NOYOB',r_epic:'EPIK',r_legendary:'AFSONAVIY',tSold:'💰 Hammasi sotildi: +{s} ⭐',shareText:'🎁 Giftory — keyslar ochib noyob Telegram sovg‘alar yutib ol!',lvl:'Lvl',upgFrom:'Sovg‘angiz',upgTo:'Maqsad'},
+ru:{player:'Игрок',casesTitle:'🔥 Премиум кейсы',peekHint:'👁 — что внутри',chance:'ШАНС',upgBtn:'⚡ УЛУЧШИТЬ',pickFrom:'1️⃣ Выберите из инвентаря:',pickTo:'2️⃣ Выберите цель:',invTitle:'Мои подарки',sellAll:'Продать всё',topupBtn:'+ Пополнить',stOpened:'Открыто кейсов',stBest:'Лучший выигрыш',stGifts:'Подарки',promoTitle:'🎟 Промокод',codes:'Коды:',promoPh:'Введите промокод...',inviteTitle:'👥 Пригласить друзей',inviteDesc:'За каждого друга <b>+25 ⭐</b> бонус!',inviteBtn:'🔗 Отправить ссылку другу',topupTitle:'⭐ Пополнение баланса',pk1:'Стартовый',pk2:'Популярный',pk3:'Про пакет',pk4:'VIP пакет',bonus:'БОНУС',close:'Закрыть',congrats:'🎉 ПОЗДРАВЛЯЕМ!',keep:'Оставить',sell:'Продать',nUpg:'Улучшение',nCases:'Кейсы',nInv:'Инвентарь',nProf:'Профиль',langTitle:'🌐 Язык',b_BEPUL:'БЕСПЛАТНО',b_YANGI:'НОВИНКА',top:'Топ-приз:',open:'Открыть',freeLeft:'⏳ ещё {h}ч {m}м',invEmpty:'Инвентарь пуст.<br>Откройте кейс и выиграйте подарок!',upgEmpty:'Сначала откройте кейс и выиграйте подарок',tPickFirst:'Сначала выберите подарок из инвентаря',tNoHigher:'Нет цели дороже',uBoth:'⚠️ Выберите подарки с обеих сторон!',uHigher:'❌ Цель должна стоить дороже!',uWin:'🎉 УСПЕХ! Вы выиграли {e} {n}!',uLose:'💥 Увы, улучшение не удалось!',tNotReady:'⏳ Бесплатный кейс ещё не готов',chanceW:'Шанс:',pUsed:'❌ Этот промокод уже использован!',pOk:'✅ +{n} ⭐ добавлено на баланс!',pBad:'❌ Неверный промокод!',tBal:'⭐ +{a} зачислено на баланс',value:'Стоимость: {p} ⭐',r_common:'ОБЫЧНЫЙ',r_rare:'РЕДКИЙ',r_epic:'ЭПИЧЕСКИЙ',r_legendary:'ЛЕГЕНДАРНЫЙ',tSold:'💰 Всё продано: +{s} ⭐',shareText:'🎁 Giftory — открывай кейсы и выигрывай редкие подарки Telegram!',lvl:'Ур.',upgFrom:'Ваш подарок',upgTo:'Цель'},
+en:{player:'Player',casesTitle:'🔥 Premium Cases',peekHint:'👁 — see inside',chance:'CHANCE',upgBtn:'⚡ UPGRADE',pickFrom:'1️⃣ Pick from your inventory:',pickTo:'2️⃣ Choose the target gift:',invTitle:'My Gifts',sellAll:'Sell all',topupBtn:'+ Top up',stOpened:'Cases opened',stBest:'Best win',stGifts:'Gifts',promoTitle:'🎟 Promo code',codes:'Codes:',promoPh:'Enter promo code...',inviteTitle:'👥 Invite friends',inviteDesc:'Get <b>+25 ⭐</b> bonus for every friend!',inviteBtn:'🔗 Send link to a friend',topupTitle:'⭐ Top up balance',pk1:'Starter',pk2:'Popular',pk3:'Pro pack',pk4:'VIP pack',bonus:'BONUS',close:'Close',congrats:'🎉 CONGRATULATIONS!',keep:'Keep',sell:'Sell',nUpg:'Upgrade',nCases:'Cases',nInv:'Inventory',nProf:'Profile',langTitle:'🌐 Language',b_BEPUL:'FREE',b_YANGI:'NEW',top:'Top prize:',open:'Open',freeLeft:'⏳ {h}h {m}m left',invEmpty:'Inventory is empty.<br>Open a case to win a gift!',upgEmpty:'Open a case and win a gift first',tPickFirst:'Pick a gift from your inventory first',tNoHigher:'No higher-value target',uBoth:'⚠️ Pick a gift on both sides!',uHigher:'❌ The target must be worth more!',uWin:'🎉 SUCCESS! You won {e} {n}!',uLose:'💥 Too bad, the upgrade failed!',tNotReady:'⏳ Free case isn’t ready yet',chanceW:'Chance:',pUsed:'❌ This promo code was already used!',pOk:'✅ +{n} ⭐ added to your balance!',pBad:'❌ Invalid promo code!',tBal:'⭐ +{a} added to balance',value:'Value: {p} ⭐',r_common:'COMMON',r_rare:'RARE',r_epic:'EPIC',r_legendary:'LEGENDARY',tSold:'💰 All sold: +{s} ⭐',shareText:'🎁 Giftory — open cases and win rare Telegram gifts!',lvl:'Lvl',upgFrom:'Your gift',upgTo:'Target'}
+};
+const GN = {
+ru:{'Yurakcha':'Сердечко','Ayiqcha':'Мишка','Atirgul':'Роза','Tort':'Торт','Olmos':'Алмаз','Uzuk':'Кольцо','Neon Skull':'Неоновый череп','Cyber Bot':'Кибер-бот','Astral Shard':'Астральный осколок','Swiss Watch':'Швейцарские часы','Durov Cap':'Кепка Дурова','Royal Crown':'Королевская корона','Golden Dragon':'Золотой дракон','Money Pot':'Горшок с золотом'},
+en:{'Yurakcha':'Heart','Ayiqcha':'Teddy Bear','Atirgul':'Rose','Tort':'Cake','Olmos':'Diamond','Uzuk':'Ring'}
+};
+let LANG = (() => {
+  try { const s = localStorage.getItem('giftory_lang'); if (s && I18N[s]) return s; } catch(e){}
+  const c = (tg?.initDataUnsafe?.user?.language_code || '').slice(0,2);
+  return c === 'ru' ? 'ru' : c === 'uz' ? 'uz' : c ? 'en' : 'uz';
+})();
+function T(k, v){ let s = I18N[LANG][k] ?? I18N.uz[k] ?? k; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
+function gn(n){ return (GN[LANG] && GN[LANG][n]) || n; }
+function tb(b){ return I18N[LANG]['b_' + b] || b; }
+function applyLang(){
+  const D = I18N[LANG]; document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = D[el.dataset.i18n]; if (v != null) el.innerHTML = v; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = D[el.dataset.i18nPh] || ''; });
+  document.getElementById('langBtn').innerText = { uz:'🇺🇿', ru:'🇷🇺', en:'🇬🇧' }[LANG];
+  document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
+  if (!tg?.initDataUnsafe?.user) { document.getElementById('userName').innerText = T('player'); document.getElementById('profName').innerText = T('player'); }
+}
+function openLangModal(){ playClick(); applyLang(); document.getElementById('langModal').style.display = 'flex'; }
+function resetFromBox(){ document.getElementById('upgFromBox').innerHTML = `<div style="font-size:28px">📥</div><div style="font-size:11px;color:var(--muted);margin-top:4px">${T('upgFrom')}</div>`; }
+function resetToBox(){ document.getElementById('upgToBox').innerHTML = `<div style="font-size:28px">🎯</div><div style="font-size:11px;color:var(--muted);margin-top:4px">${T('upgTo')}</div>`; }
+function refreshUpgBoxes(){
+  const g1 = upgFromIdx === null ? null : state.inv[upgFromIdx];
+  if (!g1) resetFromBox(); else document.getElementById('upgFromBox').innerHTML = `<div style="font-size:36px">${g1.emoji}</div><div style="font-size:11px;font-weight:800">${gn(g1.name)}</div><div style="font-size:11px;color:var(--gold);font-weight:800">${g1.price} ⭐</div>`;
+  const g2 = upgTargetIdx === null ? null : TARGET_GIFTS[upgTargetIdx];
+  if (!g2) resetToBox(); else document.getElementById('upgToBox').innerHTML = `<div style="font-size:36px">${g2.emoji}</div><div style="font-size:11px;font-weight:800">${gn(g2.name)}</div><div style="font-size:11px;color:var(--green);font-weight:800">${g2.price} ⭐</div>`;
+}
+function setLang(l){
+  LANG = l; try { localStorage.setItem('giftory_lang', l); } catch(e){}
+  applyLang(); renderCases(); save(); refreshUpgBoxes(); closeAllModals(); playClick();
+}
 
 /* ---------- Background particles ---------- */
 (function(){
@@ -514,11 +570,11 @@ function renderCases(){
     const top = Math.max(...POOLS[c.id].map(g => g.price));
     return `<div class="case-card ${c.vip ? 'vip-border' : ''}" id="case-${c.id}" style="--glow:${c.glow};animation-delay:${i*0.07}s">
       <button class="peek-btn" onclick="peekCase('${c.id}','${c.title}')">👁</button>
-      <span class="badge ${c.bcls}">${c.badge}</span>
+      <span class="badge ${c.bcls}">${tb(c.badge)}</span>
       <div class="case-img-container">${chestSVG(c, i)}</div>
       <div class="case-title">${c.title}</div>
-      <div class="case-sub">Top sovg‘a: <b>${top} ⭐</b></div>
-      <button class="btn-spin ${c.btn}" ${c.id==='free' ? 'id="freeBtn"' : ''} onclick="spin('${c.id}', ${c.cost})">Ochish • ${c.cost} ⭐</button>
+      <div class="case-sub">${T('top')} <b>${top} ⭐</b></div>
+      <button class="btn-spin ${c.btn}" ${c.id==='free' ? 'id="freeBtn"' : ''} onclick="spin('${c.id}', ${c.cost})">${T('open')} • ${c.cost} ⭐</button>
     </div>`;
   }).join('');
 }
@@ -531,15 +587,15 @@ function save(){
   document.getElementById('statBest').innerText = state.best + ' ⭐';
   document.getElementById('statInv').innerText = state.inv.length;
   document.getElementById('invCount').innerText = state.inv.length;
-  document.getElementById('userRank').innerText = `Lvl ${Math.floor(state.opened/5)+1}`;
+  document.getElementById('userRank').innerText = `${T('lvl')} ${Math.floor(state.opened/5)+1}`;
   document.getElementById('xpBar').style.width = ((state.opened % 5) / 5 * 100) + '%';
   updateFreeBtn(); renderInv(); renderUpgradeLists();
 }
 function updateFreeBtn(){
   const btn = document.getElementById('freeBtn'); if (!btn) return;
   const diff = 86400000 - (Date.now() - state.lastFree);
-  if (diff > 0) { const h = Math.floor(diff/3600000), m = Math.floor((diff%3600000)/60000); btn.innerText = `⏳ ${h}s ${m}d qoldi`; btn.style.opacity = '.6'; }
-  else { btn.innerText = 'Ochish • 0 ⭐'; btn.style.opacity = '1'; }
+  if (diff > 0) { const h = Math.floor(diff/3600000), m = Math.floor((diff%3600000)/60000); btn.innerText = T('freeLeft',{h,m}); btn.style.opacity = '.6'; }
+  else { btn.innerText = T('open') + ' • 0 ⭐'; btn.style.opacity = '1'; }
 }
 setInterval(updateFreeBtn, 30000);
 
@@ -547,37 +603,37 @@ function renderInv(){
   const box = document.getElementById('invGrid');
   box.innerHTML = state.inv.length ? state.inv.map((g, i) => `
     <div class="inv-card ${g.rarity||''}" style="animation-delay:${Math.min(i,12)*.03}s">
-      <div style="font-size:34px">${g.emoji}</div><div style="font-size:11px;font-weight:800;margin-top:4px">${g.name}</div>
+      <div style="font-size:34px">${g.emoji}</div><div style="font-size:11px;font-weight:800;margin-top:4px">${gn(g.name)}</div>
       <button class="mini-btn" onclick="sellOne(${i}, this)">+${g.price} ⭐</button></div>`).join('')
-    : '<div style="grid-column:1/-1;color:var(--muted);text-align:center;padding:40px 10px"><div style="font-size:42px;margin-bottom:8px">📦</div>Inventar bo‘sh.<br>Keyslar ochib sovg‘a yuting!</div>';
+    : '<div style="grid-column:1/-1;color:var(--muted);text-align:center;padding:40px 10px"><div style="font-size:42px;margin-bottom:8px">📦</div>' + T('invEmpty') + '</div>';
 }
 
 /* ---------- Upgrade ---------- */
 function renderUpgradeLists(){
   document.getElementById('upgMyList').innerHTML = state.inv.length ? state.inv.map((g, i) => `
-    <div class="pick-card ${upgFromIdx===i ? 'selected' : ''}" onclick="selectFrom(${i})"><div style="font-size:26px">${g.emoji}</div><div style="font-size:10px;font-weight:700">${g.name}</div><div style="font-size:10px;color:var(--gold);font-weight:800">${g.price} ⭐</div></div>`).join('')
-    : '<div style="grid-column:1/-1;font-size:12px;color:var(--muted);text-align:center;padding:12px">Avval keys ochib sovg‘a yuting</div>';
+    <div class="pick-card ${upgFromIdx===i ? 'selected' : ''}" onclick="selectFrom(${i})"><div style="font-size:26px">${g.emoji}</div><div style="font-size:10px;font-weight:700">${gn(g.name)}</div><div style="font-size:10px;color:var(--gold);font-weight:800">${g.price} ⭐</div></div>`).join('')
+    : '<div style="grid-column:1/-1;font-size:12px;color:var(--muted);text-align:center;padding:12px">' + T('upgEmpty') + '</div>';
   document.getElementById('upgTargetList').innerHTML = TARGET_GIFTS.map((g, i) => `
-    <div class="pick-card ${upgTargetIdx===i ? 'selected' : ''}" onclick="selectTarget(${i})"><div style="font-size:26px">${g.emoji}</div><div style="font-size:10px;font-weight:700">${g.name}</div><div style="font-size:10px;color:var(--green);font-weight:800">${g.price} ⭐</div></div>`).join('');
+    <div class="pick-card ${upgTargetIdx===i ? 'selected' : ''}" onclick="selectTarget(${i})"><div style="font-size:26px">${g.emoji}</div><div style="font-size:10px;font-weight:700">${gn(g.name)}</div><div style="font-size:10px;color:var(--green);font-weight:800">${g.price} ⭐</div></div>`).join('');
   updateUpgradeCalc();
 }
 function selectFrom(i){
   if (spinning) return; playClick(); haptic(); upgFromIdx = i; const g = state.inv[i], box = document.getElementById('upgFromBox');
   box.classList.add('filled-from');
-  box.innerHTML = `<div class="pop" style="font-size:36px">${g.emoji}</div><div style="font-size:11px;font-weight:800">${g.name}</div><div style="font-size:11px;color:var(--gold);font-weight:800">${g.price} ⭐</div>`;
+  box.innerHTML = `<div class="pop" style="font-size:36px">${g.emoji}</div><div style="font-size:11px;font-weight:800">${gn(g.name)}</div><div style="font-size:11px;color:var(--gold);font-weight:800">${g.price} ⭐</div>`;
   renderUpgradeLists();
 }
 function selectTarget(i){
   if (spinning) return; playClick(); haptic(); upgTargetIdx = i; const g = TARGET_GIFTS[i], box = document.getElementById('upgToBox');
   box.classList.add('filled-to');
-  box.innerHTML = `<div class="pop" style="font-size:36px">${g.emoji}</div><div style="font-size:11px;font-weight:800">${g.name}</div><div style="font-size:11px;color:var(--green);font-weight:800">${g.price} ⭐</div>`;
+  box.innerHTML = `<div class="pop" style="font-size:36px">${g.emoji}</div><div style="font-size:11px;font-weight:800">${gn(g.name)}</div><div style="font-size:11px;color:var(--green);font-weight:800">${g.price} ⭐</div>`;
   renderUpgradeLists();
 }
 function autoPickMult(m){
-  if (spinning || upgFromIdx === null || !state.inv[upgFromIdx]) { playClick(); toast('Avval inventardan sovg‘a tanlang', 'var(--gold)'); return; }
+  if (spinning || upgFromIdx === null || !state.inv[upgFromIdx]) { playClick(); toast(T('tPickFirst'), 'var(--gold)'); return; }
   const base = state.inv[upgFromIdx].price * m; let best = -1, md = Infinity;
   TARGET_GIFTS.forEach((g, i) => { if (g.price > state.inv[upgFromIdx].price) { const d = Math.abs(g.price - base); if (d < md) { md = d; best = i; } } });
-  if (best < 0) { toast('Bundan qimmatroq maqsad yo‘q', 'var(--red)'); return; }
+  if (best < 0) { toast(T('tNoHigher'), 'var(--red)'); return; }
   selectTarget(best);
 }
 function getUpgradeChance(){
@@ -594,8 +650,8 @@ function updateUpgradeCalc(){
 function runUpgrade(){
   if (spinning) return;
   const st = document.getElementById('upgStatus'), stage = document.getElementById('upgStage'), c = getUpgradeChance();
-  if (upgFromIdx === null || upgTargetIdx === null || !state.inv[upgFromIdx]) { playClick(); st.style.color = 'var(--gold)'; st.innerText = '⚠️ Ikkala tomondan ham sovg‘a tanlang!'; return; }
-  if (c === 0) { playClick(); st.style.color = 'var(--red)'; st.innerText = '❌ Maqsad sovg‘asi qimmatroq bo‘lishi kerak!'; return; }
+  if (upgFromIdx === null || upgTargetIdx === null || !state.inv[upgFromIdx]) { playClick(); st.style.color = 'var(--gold)'; st.innerText = T('uBoth'); return; }
+  if (c === 0) { playClick(); st.style.color = 'var(--red)'; st.innerText = T('uHigher'); return; }
   spinning = true; st.innerText = ''; stage.classList.remove('flash-win','flash-lose');
   const isWin = Math.random()*100 < c, lim = c/100*360;
   const stop = isWin ? 360 - (Math.random()*(lim-4)+2) : 360 - (lim + Math.random()*(360-lim-4) + 2);
@@ -609,10 +665,10 @@ function runUpgrade(){
     spinning = false; const win = { ...TARGET_GIFTS[upgTargetIdx], rarity: rarityOf(TARGET_GIFTS[upgTargetIdx].price) };
     state.inv.splice(upgFromIdx, 1);
     if (isWin) { playWin(true); state.inv.unshift(win); if (win.price > state.best) state.best = win.price;
-      stage.classList.add('flash-win'); st.style.color = 'var(--green)'; st.innerText = `🎉 MUVAFFAQIYAT! ${win.emoji} ${win.name} yutdingiz!`; hapticN('success'); }
-    else { playLose(); stage.classList.add('flash-lose'); st.style.color = 'var(--red)'; st.innerText = '💥 Afsus, upgrade o‘xshamadi!'; hapticN('error'); }
+      stage.classList.add('flash-win'); st.style.color = 'var(--green)'; st.innerText = T('uWin',{e:win.emoji,n:gn(win.name)}); hapticN('success'); }
+    else { playLose(); stage.classList.add('flash-lose'); st.style.color = 'var(--red)'; st.innerText = T('uLose'); hapticN('error'); }
     upgFromIdx = null; const fb = document.getElementById('upgFromBox'); fb.classList.remove('filled-from');
-    fb.innerHTML = '<div style="font-size:28px">📥</div><div style="font-size:11px;color:var(--muted);margin-top:4px">Sovg‘angiz</div>';
+    resetFromBox();
     save();
   }, 4050);
 }
@@ -629,12 +685,12 @@ function buildTrack(pool, win, wi){
   const tr = document.getElementById('track'); tr.style.transition = 'none'; tr.style.transform = 'translateX(0px)';
   let h = '';
   for (let i = 0; i < 46; i++) { const g = i === wi ? win : pool[Math.floor(Math.random()*pool.length)];
-    h += `<div class="slot ${g.rarity}" data-i="${i}"><div style="font-size:36px">${g.emoji}</div><div style="font-size:11px;font-weight:700;margin-top:4px">${g.name}</div><div style="font-size:10px;color:var(--gold);font-weight:800">${g.price} ⭐</div></div>`; }
+    h += `<div class="slot ${g.rarity}" data-i="${i}"><div style="font-size:36px">${g.emoji}</div><div style="font-size:11px;font-weight:700;margin-top:4px">${gn(g.name)}</div><div style="font-size:10px;color:var(--gold);font-weight:800">${g.price} ⭐</div></div>`; }
   tr.innerHTML = h;
 }
 function spin(type, cost){
   if (spinning) return;
-  if (type === 'free') { if (Date.now() - state.lastFree < 86400000) { toast('⏳ Bepul keys hali tayyor emas', 'var(--gold)'); return; } state.lastFree = Date.now(); }
+  if (type === 'free') { if (Date.now() - state.lastFree < 86400000) { toast(T('tNotReady'), 'var(--gold)'); return; } state.lastFree = Date.now(); }
   else { if (state.bal < cost) { openTopupModal(); return; } state.bal -= cost; }
   spinning = true; state.opened++; save(); window.scrollTo({ top: 0, behavior: 'smooth' });
   const card = document.getElementById('case-' + type); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
@@ -660,8 +716,8 @@ function peekCase(type, title){
   playClick();
   document.getElementById('peekTitle').innerText = title;
   document.getElementById('peekList').innerHTML = POOLS[type].map(g => `
-    <div class="loot-row ${g.rarity}"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:24px">${g.emoji}</span><span style="font-weight:700;font-size:13px">${g.name}</span></div>
-    <div style="text-align:right"><div style="color:var(--gold);font-weight:800;font-size:12px">${g.price} ⭐</div><div style="color:var(--muted);font-size:10px">Ehtimol: ${g.w}%</div></div></div>`).join('');
+    <div class="loot-row ${g.rarity}"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:24px">${g.emoji}</span><span style="font-weight:700;font-size:13px">${gn(g.name)}</span></div>
+    <div style="text-align:right"><div style="color:var(--gold);font-weight:800;font-size:12px">${g.price} ⭐</div><div style="color:var(--muted);font-size:10px">${T('chanceW')} ${g.w}%</div></div></div>`).join('');
   document.getElementById('peekModal').style.display = 'flex';
 }
 
@@ -670,9 +726,9 @@ function applyPromo(){
   const input = document.getElementById('promoInput'), msg = document.getElementById('promoMsg'), code = input.value.trim().toUpperCase();
   if (!code) return;
   if (code === 'ADMIN99') { input.value = ''; playWin(); document.getElementById('adminModal').style.display = 'flex'; return; }
-  if (state.usedPromos.includes(code)) { playLose(); msg.style.color = 'var(--red)'; msg.innerText = '❌ Bu promokod allaqachon ishlatilgan!'; return; }
-  if (PROMOS[code]) { playWin(); state.bal += PROMOS[code]; state.usedPromos.push(code); input.value = ''; save(); msg.style.color = 'var(--green)'; msg.innerText = `✅ +${PROMOS[code]} ⭐ balansingizga qo‘shildi!`; }
-  else { playLose(); msg.style.color = 'var(--red)'; msg.innerText = '❌ Noto‘g‘ri promokod!'; }
+  if (state.usedPromos.includes(code)) { playLose(); msg.style.color = 'var(--red)'; msg.innerText = T('pUsed'); return; }
+  if (PROMOS[code]) { playWin(); state.bal += PROMOS[code]; state.usedPromos.push(code); input.value = ''; save(); msg.style.color = 'var(--green)'; msg.innerText = T('pOk',{n:PROMOS[code]}); }
+  else { playLose(); msg.style.color = 'var(--red)'; msg.innerText = T('pBad'); }
 }
 function adminAddBal(n){ playWin(); state.bal += n; save(); }
 function setAdminLuck(m){ playClick(); adminLuck = m;
@@ -687,17 +743,17 @@ function adminCreatePromo(){
 
 /* ---------- Modals / misc ---------- */
 function openTopupModal(){ playClick(); document.getElementById('topupModal').style.display = 'flex'; }
-function buyStars(a){ playWin(); state.bal += a; save(); closeAllModals(); toast(`⭐ +${a} balansga qo‘shildi`, 'var(--gold)'); }
+function buyStars(a){ playWin(); state.bal += a; save(); closeAllModals(); toast(T('tBal',{a}), 'var(--gold)'); }
 function showWinModal(g){
   const r = RAR[g.rarity] || RAR.common;
-  document.getElementById('winEmoji').innerText = g.emoji; document.getElementById('winTitle').innerText = g.name;
-  document.getElementById('winPrice').innerText = `Qiymati: ${g.price} ⭐`;
-  const lab = document.getElementById('winRar'); lab.innerText = r.n; lab.style.color = r.c;
+  document.getElementById('winEmoji').innerText = g.emoji; document.getElementById('winTitle').innerText = gn(g.name);
+  document.getElementById('winPrice').innerText = T('value',{p:g.price});
+  const lab = document.getElementById('winRar'); lab.innerText = T('r_' + (RAR[g.rarity] ? g.rarity : 'common')); lab.style.color = r.c;
   document.getElementById('winBox').style.setProperty('--wc', r.c + '66'); document.getElementById('winBox').style.borderColor = r.c;
   document.getElementById('quickSellBtn').onclick = () => { sellOne(0); closeAllModals(); };
   document.getElementById('winModal').style.display = 'flex';
 }
-function closeAllModals(){ ['topupModal','peekModal','winModal','adminModal'].forEach(id => document.getElementById(id).style.display = 'none'); }
+function closeAllModals(){ ['topupModal','peekModal','winModal','adminModal','langModal'].forEach(id => document.getElementById(id).style.display = 'none'); }
 function sellOne(i, btn){
   if (spinning) return; playClick(); const g = state.inv[i]; if (!g) return;
   if (btn) { floatText('+' + g.price + ' ⭐', btn); btn.closest('.inv-card')?.classList.add('sold'); }
@@ -707,7 +763,7 @@ function sellOne(i, btn){
 function sellAll(){
   if (spinning || !state.inv.length) return; playClick();
   const sum = state.inv.reduce((s, g) => s + g.price, 0); state.bal += sum; state.inv = []; upgFromIdx = null; save();
-  playWin(); toast(`💰 Hammasi sotildi: +${sum} ⭐`, 'var(--gold)');
+  playWin(); toast(T('tSold',{s:sum}), 'var(--gold)');
 }
 function switchTab(name, el){
   if (spinning) return; playClick(); haptic();
@@ -717,7 +773,7 @@ function switchTab(name, el){
 }
 function shareInvite(){
   const link = 'https://t.me/Giftorys_bot?start=ref';
-  if (tg) tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('🎁 Giftory — keyslar ochib noyob Telegram sovg‘alar yutib ol!')}`);
+  if (tg) tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(T('shareText'))}`);
   else toast('Havola: ' + link);
 }
 
@@ -731,6 +787,7 @@ function moveNav(el){
   lamp.style.opacity = el.classList.contains('center-btn') ? 0 : 1;
 }
 addEventListener('resize', () => moveNav());
+applyLang();
 renderCases();
 buildTrack(POOLS.starter, POOLS.starter[0], 0);
 save();
