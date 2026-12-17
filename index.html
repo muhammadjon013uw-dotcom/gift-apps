@@ -391,6 +391,26 @@ body::after{content:'';position:fixed;z-index:-1;pointer-events:none;width:300px
 .cp-name{font-weight:700;font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cp-price{color:var(--gold);font-weight:800;font-size:12px;margin-top:2px}
 .cp-chance{position:absolute;top:6px;right:8px;font-size:10px;font-weight:800;color:#fff;opacity:.75}
+
+/* ===== Admin ===== */
+.adm-box{border-top:1px solid rgba(56,189,248,.6)!important}
+.adm-head{font-weight:900;font-size:17px;color:var(--cyan);text-align:center;margin-bottom:10px;letter-spacing:.08em}
+.adm-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}.adm-tabs::-webkit-scrollbar{display:none}
+.adm-tab{flex:none;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
+.adm-tab.on{background:linear-gradient(135deg,rgba(56,189,248,.55),rgba(124,108,255,.5));border-color:rgba(255,255,255,.55)}
+.adm-sec{font-size:12px;color:var(--muted);font-weight:700;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.adm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.adm-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px;text-align:center}
+.adm-stat b{display:block;font-size:17px;color:var(--gold)}.adm-stat small{color:var(--muted);font-size:11px;font-weight:600}
+.adm-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:6px;font-size:13px;font-weight:600}
+.adm-row b{font-weight:800}.adm-g{color:var(--green)}.adm-r{color:var(--red)}
+.adm-note{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:8px;padding:9px 10px;border-radius:12px;background:rgba(255,200,61,.1);border:1px solid rgba(255,200,61,.25)}
+.adm-gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.adm-gift{padding:8px 2px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;font-size:10px;font-weight:700;text-align:center}
+.adm-gift .ei{font-size:28px;display:block;margin:0 auto 3px}
+.adm-btn{padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.adm-btn.danger{border-color:rgba(244,63,94,.6);color:#fda4af}
+.adm-in{width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:600;outline:none}
 </style>
 </head>
 <body>
@@ -527,23 +547,11 @@ body::after{content:'';position:fixed;z-index:-1;pointer-events:none;width:300px
 
 <!-- ADMIN -->
 <div class="modal" id="adminModal" onclick="closeAllModals()">
-  <div class="modal-box" onclick="event.stopPropagation()" style="border-color:var(--cyan);text-align:left">
-    <div style="font-size:17px;font-weight:900;color:var(--cyan);text-align:center;margin-bottom:12px" class="unb">🛠 ADMIN PANEL</div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">💰 Balansga Stars qo‘shish:</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px">
-      <button class="q-btn" onclick="adminAddBal(500)">+500 ⭐</button><button class="q-btn" onclick="adminAddBal(2500)">+2500 ⭐</button><button class="q-btn" onclick="adminAddBal(10000)">+10000 ⭐</button>
-    </div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">🍀 Omad rejimi:</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px">
-      <button class="q-btn" id="luckNormal" onclick="setAdminLuck(1)" style="border-color:var(--cyan)">Oddiy (1x)</button><button class="q-btn" id="luckGod" onclick="setAdminLuck(5)">VIP Omad (5x)</button>
-    </div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">🎟 Yangi promokod:</div>
-    <div style="display:flex;gap:6px;margin-bottom:12px">
-      <input type="text" id="newPromoCode" class="promo-input" placeholder="KOD" style="padding:8px;font-size:12px" />
-      <input type="number" id="newPromoVal" class="promo-input" placeholder="⭐" style="width:70px;flex:none;padding:8px;font-size:12px" />
-      <button class="promo-btn" onclick="adminCreatePromo()" style="padding:0 12px">+</button>
-    </div>
-    <button class="btn-spin" onclick="closeAllModals()" data-i18n="close">Yopish</button>
+  <div class="modal-box adm-box" onclick="event.stopPropagation()" style="text-align:left">
+    <div class="adm-head">🛠 ADMIN</div>
+    <div class="adm-tabs" id="admTabs"></div>
+    <div id="admBody"></div>
+    <button class="btn-spin" onclick="closeAllModals()" data-i18n="close" style="margin-top:12px">Yopish</button>
   </div>
 </div>
 
@@ -1108,7 +1116,7 @@ function spin(type, cost){
     skipB.classList.remove('show'); skipFn = null;
     if (fast) { tr.style.transition = 'none'; tr.style.transform = `translateX(-${target}px)`; }
     spinning = false; tr.children[wi]?.classList.add('winner');
-    state.inv.unshift(winner); if (winner.price > state.best) state.best = winner.price; save();
+    state.inv.unshift(winner); if (winner.price > state.best) state.best = winner.price; logDrop(type, cost, [winner]); save();
     playWin(winner.rarity === 'legendary', winner.rarity); hapticN('success');
     spinTimers.push(setTimeout(() => showWinModal(winner), fast ? 350 : 650));
   }
@@ -1132,7 +1140,7 @@ function spinMulti(type, cost, n){
   if (state.bal < cost * n) { openTopupModal(); return; }
   state.bal -= cost * n; state.opened += n;
   const pool = POOLS[type], wins = Array.from({ length: n }, () => pick(pool));
-  wins.forEach(w => { state.inv.unshift(w); if (w.price > state.best) state.best = w.price; });
+  wins.forEach(w => { state.inv.unshift(w); if (w.price > state.best) state.best = w.price; }); logDrop(type, cost * n, wins);
   save(); haptic('medium'); tone('sawtooth', 120, .4, .08, 0, 260);
   const sum = wins.reduce((a, g) => a + g.price, 0);
   document.getElementById('multiTitle').innerText = T('multiTitle', { n });
@@ -1187,11 +1195,60 @@ function peekCase(type, title){
 function applyPromo(){
   const input = document.getElementById('promoInput'), msg = document.getElementById('promoMsg'), code = input.value.trim().toUpperCase();
   if (!code) return;
-  if (code === 'ADMIN99') { input.value = ''; playWin(); document.getElementById('adminModal').style.display = 'flex'; return; }
+  if (code === 'ADMIN99') { input.value = ''; playWin(); openAdmin(); return; }
   if (state.usedPromos.includes(code)) { playLose(); msg.style.color = 'var(--red)'; msg.innerText = T('pUsed'); return; }
   if (PROMOS[code]) { playWin(); state.bal += PROMOS[code]; state.usedPromos.push(code); input.value = ''; save(); msg.style.color = 'var(--green)'; msg.innerText = T('pOk',{n:PROMOS[code]}); }
   else { playLose(); msg.style.color = 'var(--red)'; msg.innerText = T('pBad'); }
 }
+/* ===== Admin panel v2 ===== */
+function logDrop(type, spent, items){
+  const st = state.stats = state.stats || {cases:{}, drops:{}};
+  const c = st.cases[type] = st.cases[type] || {n:0, spent:0, won:0};
+  c.n += items.length; c.spent += spent; items.forEach(g => { c.won += g.price; st.drops[g.name] = (st.drops[g.name] || 0) + 1; });
+}
+let admTab = 'stat';
+function openAdmin(){ document.getElementById('adminModal').style.display = 'flex'; admRender(); }
+function admSet(t){ playClick(); admTab = t; admRender(); }
+function allGifts(){ const m = {}; Object.values(POOLS).flat().concat(TARGET_GIFTS).forEach(g => { if (!m[g.name]) m[g.name] = {name: g.name, emoji: g.emoji, price: g.price, rarity: g.rarity || (g.price >= 600 ? 'legendary' : g.price >= 240 ? 'epic' : g.price >= 100 ? 'rare' : 'common')}; }); return Object.values(m).sort((a, b) => a.price - b.price); }
+function caseEV(id){ const p = POOLS[id], w = p.reduce((a, g) => a + g.w, 0); return p.reduce((a, g) => a + g.price * g.w, 0) / w; }
+function admRender(){
+  const tabs = [['stat','📊 Statistika'],['eco','💹 Iqtisod'],['gift','🎁 Sovg‘a / ⭐'],['set','⚙️ Sozlama']];
+  document.getElementById('admTabs').innerHTML = tabs.map(([k, l]) => `<button class="adm-tab ${k === admTab ? 'on' : ''}" onclick="admSet('${k}')">${l}</button>`).join('');
+  const B = document.getElementById('admBody'), st = state.stats || {cases:{}, drops:{}}, invVal = state.inv.reduce((a, g) => a + g.price, 0);
+  if (admTab === 'stat') {
+    const tot = Object.values(st.cases).reduce((a, c) => ({n: a.n + c.n, spent: a.spent + c.spent, won: a.won + c.won}), {n: 0, spent: 0, won: 0});
+    const rtp = tot.spent ? Math.round(tot.won / tot.spent * 100) : 0;
+    const drops = Object.entries(st.drops).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    B.innerHTML = `<div class="adm-grid">
+      <div class="adm-stat"><b>${state.bal} ⭐</b><small>Balans</small></div><div class="adm-stat"><b>${state.opened}</b><small>Ochilgan keyslar</small></div>
+      <div class="adm-stat"><b>${state.inv.length}</b><small>Inventardagi sovg‘a</small></div><div class="adm-stat"><b>${invVal} ⭐</b><small>Inventar qiymati</small></div>
+      <div class="adm-stat"><b>${tot.spent} ⭐</b><small>Keysga sarflangan</small></div><div class="adm-stat"><b class="${rtp > 100 ? 'adm-r' : ''}">${tot.spent ? rtp + '%' : '—'}</b><small>Haqiqiy qaytim (RTP)</small></div></div>
+      <div class="adm-sec">Keyslar bo‘yicha</div>
+      ${Object.entries(st.cases).map(([id, c]) => `<div class="adm-row"><span>${(CASES.find(x => x.id === id) || {title: id}).title}</span><span>${c.n} ta • <b>${c.spent ? Math.round(c.won / c.spent * 100) + '%' : '—'}</b></span></div>`).join('') || '<div class="adm-row">Hali keys ochilmagan</div>'}
+      <div class="adm-sec">Eng ko‘p tushgan sovg‘alar</div>
+      ${drops.map(([n, k]) => `<div class="adm-row"><span>${gn(n)}</span><b>${k}×</b></div>`).join('') || '<div class="adm-row">Ma’lumot yo‘q</div>'}
+      <div class="adm-note">⚠️ Bu statistika faqat SHU qurilmadagi o‘yin uchun. Botda nechta odam borligini va boshqalarning sovg‘alarini ko‘rish uchun server (baza) kerak — hozir u yo‘q, shuning uchun bu raqamlarni ko‘rsatib bo‘lmaydi.</div>`;
+  } else if (admTab === 'eco') {
+    B.innerHTML = `<div class="adm-sec">Har bir keysning kutilgan qaytimi (RTP)</div>` + CASES.map(c => { const ev = caseEV(c.id), r = c.cost ? ev / c.cost * 100 : 0;
+      return `<div class="adm-row"><span>${c.title}<br><small style="color:var(--muted)">narxi ${c.cost} ⭐ • o‘rtacha sovg‘a ${ev.toFixed(1)} ⭐</small></span><b class="${c.cost && r > 100 ? 'adm-r' : 'adm-g'}">${c.cost ? r.toFixed(0) + '%' : 'bepul'}</b></div>`; }).join('') +
+      `<div class="adm-note">100% dan yuqori (qizil) — o‘yinchi o‘rtacha keys narxidan ko‘proq yutadi, ya’ni siz zarar qilasiz. Sovg‘alar to‘liq narxda sotilgani uchun bu raqam to‘g‘ridan-to‘g‘ri sizning foydangizni ko‘rsatadi. Haqiqiy Stars ishlatishdan oldin hammasini 100% dan past qiling.</div>`;
+  } else if (admTab === 'gift') {
+    B.innerHTML = `<div class="adm-sec">Balans</div><div class="adm-grid" style="grid-template-columns:repeat(3,1fr)"><button class="adm-btn" onclick="adminAddBal(500);admRender()">+500</button><button class="adm-btn" onclick="adminAddBal(2500);admRender()">+2500</button><button class="adm-btn" onclick="adminAddBal(10000);admRender()">+10000</button></div>
+      <div class="adm-sec">Inventarga sovg‘a qo‘shish (bosing)</div><div class="adm-gifts">${allGifts().map((g, i) => `<button class="adm-gift" onclick="admGive(${i})"><span class="ei-wrap">${g.emoji}</span>${gn(g.name)}<br><span style="color:var(--gold)">${g.price}</span></button>`).join('')}</div>`;
+    iconify(B);
+  } else {
+    B.innerHTML = `<div class="adm-sec">Omad rejimi</div><div class="adm-grid"><button class="adm-btn" id="luckNormal" onclick="setAdminLuck(1)" style="${adminLuck === 1 ? 'border-color:var(--cyan)' : ''}">Oddiy (1x)</button><button class="adm-btn" id="luckGod" onclick="setAdminLuck(5)" style="${adminLuck === 5 ? 'border-color:var(--cyan)' : ''}">VIP omad (5x)</button></div>
+      <div class="adm-sec">Promokodlar</div>${Object.entries(PROMOS).map(([k, v]) => `<div class="adm-row"><span>${k}</span><b>+${v} ⭐ ${state.usedPromos.includes(k) ? '✓' : ''}</b></div>`).join('')}
+      <div style="display:flex;gap:6px;margin-top:6px"><input class="adm-in" id="newPromoCode" placeholder="KOD"><input class="adm-in" id="newPromoVal" type="number" placeholder="⭐" style="width:80px;flex:none"><button class="adm-btn" onclick="adminCreatePromo();admRender()">+</button></div>
+      <div class="adm-sec">Boshqa</div><div class="adm-grid"><button class="adm-btn" onclick="state.lastFree=0;save();toast('Daily Box tayyor','var(--green)')">Daily'ni tiklash</button><button class="adm-btn" onclick="admExport()">Ma’lumotni nusxalash</button></div>
+      <div class="adm-sec">Xavfli zona</div><button class="adm-btn danger" style="width:100%" onclick="admReset()">🗑 Hamma narsani nolga qaytarish</button>
+      <div class="adm-note">🔒 Admin kodi (ADMIN99) HTML ichida ochiq turibdi — kim kodni ko‘rsa, panelni ochadi. Haqiqiy admin uchun serverda Telegram ID tekshiruvi kerak.</div>`;
+  }
+}
+function admGive(i){ const g = allGifts()[i]; state.inv.unshift({name: g.name, emoji: g.emoji, price: g.price, rarity: g.rarity}); if (g.price > state.best) state.best = g.price; playWin(false); save(); toast('+ ' + gn(g.name), 'var(--green)'); }
+function admExport(){ const t = JSON.stringify(state); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Nusxalandi', 'var(--green)')).catch(() => toast('Nusxalab bo‘lmadi', 'var(--red)')); }
+function admReset(){ if (!confirm('Hamma ma’lumot (balans, inventar, statistika) o‘chadi. Davom etasizmi?')) return; state = Object.assign({}, DEF, {inv: [], usedPromos: []}); save(); admRender(); toast('Nolga qaytarildi', 'var(--gold)'); }
+
 function adminAddBal(n){ playWin(); state.bal += n; save(); }
 function setAdminLuck(m){ playClick(); adminLuck = m;
   document.getElementById('luckNormal').style.borderColor = m === 1 ? 'var(--cyan)' : 'rgba(255,255,255,.08)';
