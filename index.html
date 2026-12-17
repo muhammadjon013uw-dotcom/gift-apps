@@ -411,6 +411,39 @@ body::after{content:'';position:fixed;z-index:-1;pointer-events:none;width:300px
 .adm-btn{padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
 .adm-btn.danger{border-color:rgba(244,63,94,.6);color:#fda4af}
 .adm-in{width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:600;outline:none}
+
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-weight:700;font-size:14px}
+.set-row .sound-btn{width:44px;height:44px}
+.set-row .sound-btn .ei{font-size:24px}
+
+/* ===== Profil v2 ===== */
+.pf-card,.pf-promo,.pf-friends{border-radius:30px;border:var(--glass-b);box-shadow:var(--glass-sh);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);margin-bottom:14px}
+.pf-card{padding:18px 16px 16px;background:radial-gradient(110% 60% at 50% 0%,rgba(124,108,255,.35),transparent 70%),rgba(255,255,255,.07)}
+.pf-user{display:flex;align-items:center;gap:14px}
+.pf-avatar{width:62px!important;height:62px!important;font-size:26px!important;box-shadow:0 0 0 3px rgba(255,255,255,.3)!important;background-size:cover;background-position:center}
+.pf-name{font-weight:800;font-size:22px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pf-id{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.pf-line{height:1px;background:rgba(255,255,255,.14);margin:16px 0}
+.pf-bal-l{text-align:center;color:var(--muted);font-weight:700;font-size:14px}
+.pf-bal{text-align:center;font-weight:800;font-size:44px;letter-spacing:-.03em;margin:2px 0 14px;font-variant-numeric:tabular-nums}
+.pf-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:15px 10px;font-weight:800;font-size:15px;cursor:pointer;transition:transform .15s}
+.pf-btn:active{transform:scale(.96)}
+.pf-btn.main{background:linear-gradient(135deg,#6d7bff,#8a5cff);border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -10px rgba(124,108,255,.95)}
+.pf-btn.sm{padding:12px 16px;font-size:13px;white-space:nowrap;flex:none}
+.pf-rank{display:flex;align-items:center;gap:12px}
+.pf-medal{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#1b1330;background:radial-gradient(circle at 35% 30%,#fff,#b9b9d6 55%,#7f7f9c);box-shadow:inset 0 -3px 6px rgba(0,0,0,.25),0 6px 14px -6px rgba(0,0,0,.6)}
+.pf-rank-row{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px}.pf-left{color:var(--muted);font-weight:700;font-size:12px;white-space:nowrap;align-self:center}
+.pf-bar{height:9px;border-radius:9px;background:rgba(255,255,255,.14);margin-top:9px;overflow:hidden}.pf-bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#6d7bff,#38bdf8);transition:width .6s}
+.pf-promo{padding:16px;background:radial-gradient(100% 90% at 0% 0%,rgba(236,72,153,.3),transparent 70%),rgba(255,255,255,.07);position:relative;overflow:hidden}
+.pf-promo-top{display:flex;align-items:center;gap:14px}.pf-ico{font-size:46px;line-height:1}.pf-ico .ei{width:50px;height:50px}
+.pf-title{font-weight:800;font-size:22px;letter-spacing:-.02em}.pf-sub{font-size:12px;color:var(--muted);font-weight:600;margin-top:3px}.pf-sub b{color:#fff}
+.pf-ticket{position:relative;margin:14px -16px;border-top:2px dashed rgba(255,255,255,.22)}
+.pf-ticket::before,.pf-ticket::after{content:'';position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#0d0a2a}
+.pf-ticket::before{left:-11px}.pf-ticket::after{right:-11px}
+.pf-act{background:linear-gradient(135deg,#6d7bff,#8a5cff)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:16px;font-size:13px!important;padding:0 14px!important}
+.pf-friends{display:flex;align-items:center;gap:14px;padding:16px;background:radial-gradient(100% 120% at 100% 0%,rgba(56,189,248,.28),transparent 70%),rgba(255,255,255,.07)}
+.pf-friends .pf-title{font-size:20px}
+.pf-fico{width:54px;height:54px;border-radius:18px;flex:none;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(135deg,rgba(109,123,255,.7),rgba(56,189,248,.5));border:1px solid rgba(255,255,255,.3)}
 </style>
 </head>
 <body>
@@ -427,9 +460,6 @@ body::after{content:'';position:fixed;z-index:-1;pointer-events:none;width:300px
     </div>
   </div>
   <div class="right-controls">
-    <button class="sound-btn" id="langBtn" onclick="openLangModal()">🇺🇿</button>
-    <button class="sound-btn" id="musicToggle" onclick="toggleMusic()">🎵</button>
-    <button class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊</button>
     <div class="balance-pill"><span>⭐ <span id="bal">50</span></span><button class="plus-btn" onclick="openTopupModal()">+</button></div>
   </div>
 </div>
@@ -520,28 +550,45 @@ body::after{content:'';position:fixed;z-index:-1;pointer-events:none;width:300px
 
 <!-- PROFILE -->
 <div id="tab-profile" class="tab hidden">
-  <div class="card-box">
-    <div style="display:flex;align-items:center;gap:12px">
-      <div class="avatar" style="width:52px;height:52px;font-size:22px" id="profAvatar">G</div>
-      <div style="flex:1;min-width:0"><div style="font-weight:900;font-size:16px" id="profName" class="unb">O‘yinchi</div><div style="font-size:12px;color:var(--muted)" id="profId">ID: 77482910</div></div>
-      <button onclick="openTopupModal()" style="background:var(--gold);color:#241800;border:none;border-radius:999px;padding:10px 15px;font-weight:800;font-size:13px;cursor:pointer" data-i18n="topupBtn">+ To‘ldirish</button>
+  <div class="pf-card">
+    <div class="pf-user">
+      <div class="avatar pf-avatar" id="profAvatar">G</div>
+      <div style="flex:1;min-width:0"><div class="pf-name" id="profName">O‘yinchi</div><div class="pf-id" id="profId">ID: 77482910</div></div>
     </div>
-    <div class="stat-grid">
+    <div class="pf-line"></div>
+    <div class="pf-bal-l" data-i18n="pfBal">Balans</div>
+    <div class="pf-bal"><span id="profBal">0</span> ⭐</div>
+    <div class="pf-btns"><button class="pf-btn main" onclick="openTopupModal()" data-i18n="pfTopup">To‘ldirish</button><button class="pf-btn" onclick="switchTab('inv', document.querySelectorAll('.nav-item')[3])" data-i18n="pfInv">Inventar</button></div>
+    <div class="pf-line"></div>
+    <div class="pf-rank"><div class="pf-medal" id="pfMedal">1</div>
+      <div style="flex:1;min-width:0"><div class="pf-rank-row"><span id="pfRankName">—</span><span id="pfRankLeft" class="pf-left"></span></div><div class="pf-bar"><i id="pfBar"></i></div></div></div>
+  </div>
+
+  <div class="pf-promo">
+    <div class="pf-promo-top"><span class="pf-ico">🎁</span><div><div class="pf-title" data-i18n="pfPromo">Promokod</div><div class="pf-sub"><span data-i18n="codes">Kodlar:</span> <b>GIFTORY</b>, <b>START2026</b>, <b>PEPE777</b></div></div></div>
+    <div class="pf-ticket"></div>
+    <div class="promo-row" style="margin-top:0"><input type="text" id="promoInput" class="promo-input" placeholder="Promokod yozing..." data-i18n-ph="promoPh" /><button class="promo-btn pf-act" onclick="applyPromo()" data-i18n="pfActivate">Faollashtirish</button></div>
+    <div id="promoMsg" style="font-size:12px;margin-top:8px;font-weight:700"></div>
+  </div>
+
+  <div class="pf-friends">
+    <div class="pf-fico">👥</div>
+    <div style="flex:1;min-width:0"><div class="pf-title" data-i18n="pfFriends">Do‘stlar</div><div class="pf-sub" data-i18n="pfFriendsD">Har bir do‘st uchun +25 ⭐</div></div>
+    <button class="pf-btn main sm" onclick="shareInvite()" data-i18n="pfInvite">Taklif qilish</button>
+  </div>
+
+  <div class="card-box">
+    <div class="stat-grid" style="margin-top:0">
       <div class="stat-item"><div style="font-size:16px;font-weight:900" id="statOpened">0</div><div style="font-size:10px;color:var(--muted)" data-i18n="stOpened">Ochilgan keys</div></div>
       <div class="stat-item"><div style="font-size:16px;font-weight:900;color:var(--gold)" id="statBest">0 ⭐</div><div style="font-size:10px;color:var(--muted)" data-i18n="stBest">Eng katta yutuq</div></div>
       <div class="stat-item"><div style="font-size:16px;font-weight:900;color:var(--green)" id="statInv">0</div><div style="font-size:10px;color:var(--muted)" data-i18n="stGifts">Sovg‘alar</div></div>
     </div>
   </div>
+
   <div class="card-box">
-    <div style="font-weight:800;font-size:15px" data-i18n="promoTitle">🎟 Promokod</div>
-    <div style="font-size:12px;color:var(--muted);margin-top:3px"><span data-i18n="codes">Kodlar:</span> <b>GIFTORY</b>, <b>START2026</b>, <b>PEPE777</b></div>
-    <div class="promo-row"><input type="text" id="promoInput" class="promo-input" placeholder="Promokod yozing..." data-i18n-ph="promoPh" /><button class="promo-btn" onclick="applyPromo()">OK</button></div>
-    <div id="promoMsg" style="font-size:12px;margin-top:8px;font-weight:700"></div>
-  </div>
-  <div class="card-box">
-    <div style="font-weight:800;font-size:15px" data-i18n="inviteTitle">👥 Do‘stlarni taklif qilish</div>
-    <div style="font-size:12px;color:var(--muted);margin:4px 0 10px" data-i18n="inviteDesc">Har bir do‘st uchun <b>+25 ⭐</b> bonus!</div>
-    <button class="btn-spin" onclick="shareInvite()" data-i18n="inviteBtn">🔗 Do‘stga havola yuborish</button>
+    <div style="font-weight:800;font-size:15px" data-i18n="setTitle">⚙️ Sozlamalar</div>
+    <div class="set-row"><span data-i18n="setLang">🌐 Til</span><button class="sound-btn" id="langBtn" onclick="openLangModal()">🇺🇿</button></div>
+    <div class="set-row"><span data-i18n="setSound">🔊 Ovoz effektlari</span><button class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊</button></div>
   </div>
 </div>
 
@@ -644,6 +691,7 @@ if (tg) {
     const l = u.first_name[0].toUpperCase();
     document.getElementById('avatarLetter').innerText = l;
     document.getElementById('profAvatar').innerText = l;
+    if (u.photo_url) ['avatarLetter','profAvatar'].forEach(id => { const el = document.getElementById(id); el.innerText = ''; el.style.backgroundImage = `url("${u.photo_url}")`; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center'; });
   }
 }
 const haptic = (t='light') => { try { tg?.HapticFeedback?.impactOccurred(t); } catch(e){} };
@@ -651,9 +699,9 @@ const hapticN = (t='success') => { try { tg?.HapticFeedback?.notificationOccurre
 
 /* ---------- I18N ---------- */
 const I18N = {
-uz:{tapHint:'Bosing — ichiga kiring',cpIn:'Keys ichida',gMatSub:'Ichma-ich keys: olasanmi yoki tavakkal qilasanmi?',mStart:'Boshlash',mTake:'Olish',mRisk:'Ochish',mChance:'Keyingi qutida omad: <b>{p}%</b> • bo‘lmasa hammasi yo‘qoladi',mCrack:'💥 Qutini yorib yubordi! Hammasi yo‘qoldi',mGot:'✅ Inventarga qo‘shildi: {n}',mIntro:'Quti ichidan sovg‘a chiqadi. Olasanmi yoki keyingi kichik qutini ochib tavakkal qilasanmi?',mMax:'🏆 Oxirgi qutigacha yetding!',mAgain:'Qayta o‘ynash',nGames:'O‘yinlar',gTitle:'🎮 O‘yinlar',gMinesSub:'Bomba chiqmasa — yutuq o‘sadi',gSoon:'Tez kunda',gNext:'Keyingi',gWin:'Yutuq',gBet:'Stavka',gMinesCnt:'Minalar',gStart:'O‘yinni boshlash',gCash:'Olish',gLose:'💥 Bomba! Stavka yo‘qoldi',gWonT:'🎉 Yutdingiz: +{a} ⭐',gFinishFirst:'Avval o‘yinni tugating',gPick:'Katakni tanlang',player:'O‘yinchi',casesTitle:'🔥 Premium Keyslar',peekHint:'👁 — ichini ko‘rish',chance:'SHANS',upgBtn:'⚡ UPGRADE QILISH',pickFrom:'<span class="stepn">1</span>Inventaringizdan tanlang:',pickTo:'<span class="stepn">2</span>Maqsad sovg‘asini tanlang:',invTitle:'Sovg‘alarim',sellAll:'Hammasini sotish',topupBtn:'+ To‘ldirish',stOpened:'Ochilgan keys',stBest:'Eng katta yutuq',stGifts:'Sovg‘alar',promoTitle:'🎟 Promokod',codes:'Kodlar:',promoPh:'Promokod yozing...',inviteTitle:'👥 Do‘stlarni taklif qilish',inviteDesc:'Har bir do‘st uchun <b>+25 ⭐</b> bonus!',inviteBtn:'🔗 Do‘stga havola yuborish',topupTitle:'⭐ Balansni to‘ldirish',pk1:'Boshlang‘ich',pk2:'Ommabop',pk3:'Pro paket',pk4:'VIP paket',bonus:'BONUS',close:'Yopish',congrats:'🎉 TABRIKLAYMIZ!',keep:'Olib qolish',sell:'Sotish',nUpg:'Upgrade',nCases:'Keyslar',nInv:'Inventar',nProf:'Profil',langTitle:'🌐 Til',b_BEPUL:'BEPUL',b_YANGI:'YANGI',top:'Top sovg‘a:',open:'Ochish',freeLeft:'⏳ {h}s {m}d qoldi',invEmpty:'Inventar bo‘sh.<br>Keyslar ochib sovg‘a yuting!',upgEmpty:'Avval keys ochib sovg‘a yuting',tPickFirst:'Avval inventardan sovg‘a tanlang',tNoHigher:'Bundan qimmatroq maqsad yo‘q',uBoth:'⚠️ Ikkala tomondan ham sovg‘a tanlang!',uHigher:'❌ Maqsad sovg‘asi qimmatroq bo‘lishi kerak!',uWin:'🎉 MUVAFFAQIYAT! {e} {n} yutdingiz!',uLose:'💥 Afsus, upgrade o‘xshamadi!',tNotReady:'⏳ Bepul keys hali tayyor emas',chanceW:'Ehtimol:',pUsed:'❌ Bu promokod allaqachon ishlatilgan!',pOk:'✅ +{n} ⭐ balansingizga qo‘shildi!',pBad:'❌ Noto‘g‘ri promokod!',tBal:'⭐ +{a} balansga qo‘shildi',value:'Qiymati: {p} ⭐',r_common:'ODDIY',r_rare:'NOYOB',r_epic:'EPIK',r_legendary:'AFSONAVIY',tSold:'💰 Hammasi sotildi: +{s} ⭐',shareText:'🎁 Giftory — keyslar ochib noyob Telegram sovg‘alar yutib ol!',lvl:'Lvl',upgFrom:'Sovg‘angiz',upgTo:'Maqsad',skip:'⏩ O‘tkazish',multiTitle:'🎉 {n} ta keys ochildi!',keepAll:'Olib qolish',sellThese:'Sotish +{s} ⭐'},
-ru:{tapHint:'Нажмите, чтобы войти',cpIn:'Внутри кейса',gMatSub:'Матрёшка-кейс: забрать или рискнуть?',mStart:'Начать',mTake:'Забрать',mRisk:'Открыть',mChance:'Шанс на следующую коробку: <b>{p}%</b> • иначе всё сгорит',mCrack:'💥 Коробка треснула! Всё потеряно',mGot:'✅ Добавлено в инвентарь: {n}',mIntro:'Из коробки выпадет подарок. Забрать или рискнуть и открыть следующую?',mMax:'🏆 Дошёл до последней коробки!',mAgain:'Играть снова',nGames:'Игры',gTitle:'🎮 Игры',gMinesSub:'Нет бомбы — выигрыш растёт',gSoon:'Скоро',gNext:'Следующий',gWin:'Выигрыш',gBet:'Ставка',gMinesCnt:'Мины',gStart:'Начать игру',gCash:'Забрать',gLose:'💥 Бомба! Ставка потеряна',gWonT:'🎉 Выигрыш: +{a} ⭐',gFinishFirst:'Сначала завершите игру',gPick:'Выберите клетку',player:'Игрок',casesTitle:'🔥 Премиум кейсы',peekHint:'👁 — что внутри',chance:'ШАНС',upgBtn:'⚡ УЛУЧШИТЬ',pickFrom:'<span class="stepn">1</span>Выберите из инвентаря:',pickTo:'<span class="stepn">2</span>Выберите цель:',invTitle:'Мои подарки',sellAll:'Продать всё',topupBtn:'+ Пополнить',stOpened:'Открыто кейсов',stBest:'Лучший выигрыш',stGifts:'Подарки',promoTitle:'🎟 Промокод',codes:'Коды:',promoPh:'Введите промокод...',inviteTitle:'👥 Пригласить друзей',inviteDesc:'За каждого друга <b>+25 ⭐</b> бонус!',inviteBtn:'🔗 Отправить ссылку другу',topupTitle:'⭐ Пополнение баланса',pk1:'Стартовый',pk2:'Популярный',pk3:'Про пакет',pk4:'VIP пакет',bonus:'БОНУС',close:'Закрыть',congrats:'🎉 ПОЗДРАВЛЯЕМ!',keep:'Оставить',sell:'Продать',nUpg:'Улучшение',nCases:'Кейсы',nInv:'Инвентарь',nProf:'Профиль',langTitle:'🌐 Язык',b_BEPUL:'БЕСПЛАТНО',b_YANGI:'НОВИНКА',top:'Топ-приз:',open:'Открыть',freeLeft:'⏳ ещё {h}ч {m}м',invEmpty:'Инвентарь пуст.<br>Откройте кейс и выиграйте подарок!',upgEmpty:'Сначала откройте кейс и выиграйте подарок',tPickFirst:'Сначала выберите подарок из инвентаря',tNoHigher:'Нет цели дороже',uBoth:'⚠️ Выберите подарки с обеих сторон!',uHigher:'❌ Цель должна стоить дороже!',uWin:'🎉 УСПЕХ! Вы выиграли {e} {n}!',uLose:'💥 Увы, улучшение не удалось!',tNotReady:'⏳ Бесплатный кейс ещё не готов',chanceW:'Шанс:',pUsed:'❌ Этот промокод уже использован!',pOk:'✅ +{n} ⭐ добавлено на баланс!',pBad:'❌ Неверный промокод!',tBal:'⭐ +{a} зачислено на баланс',value:'Стоимость: {p} ⭐',r_common:'ОБЫЧНЫЙ',r_rare:'РЕДКИЙ',r_epic:'ЭПИЧЕСКИЙ',r_legendary:'ЛЕГЕНДАРНЫЙ',tSold:'💰 Всё продано: +{s} ⭐',shareText:'🎁 Giftory — открывай кейсы и выигрывай редкие подарки Telegram!',lvl:'Ур.',upgFrom:'Ваш подарок',upgTo:'Цель',skip:'⏩ Пропустить',multiTitle:'🎉 Открыто кейсов: {n}!',keepAll:'Оставить',sellThese:'Продать +{s} ⭐'},
-en:{tapHint:'Tap to go inside',cpIn:'Inside the case',gMatSub:'Nested cases: cash out or risk it?',mStart:'Start',mTake:'Take',mRisk:'Open',mChance:'Chance for the next box: <b>{p}%</b> • otherwise you lose it all',mCrack:'💥 The box cracked! Everything lost',mGot:'✅ Added to inventory: {n}',mIntro:'A gift drops out of the box. Take it, or risk opening the next smaller one?',mMax:'🏆 You reached the last box!',mAgain:'Play again',nGames:'Games',gTitle:'🎮 Games',gMinesSub:'No bomb — winnings grow',gSoon:'Soon',gNext:'Next',gWin:'Win',gBet:'Bet',gMinesCnt:'Mines',gStart:'Start game',gCash:'Cash out',gLose:'💥 Bomb! Bet lost',gWonT:'🎉 You won: +{a} ⭐',gFinishFirst:'Finish the game first',gPick:'Pick a tile',player:'Player',casesTitle:'🔥 Premium Cases',peekHint:'👁 — see inside',chance:'CHANCE',upgBtn:'⚡ UPGRADE',pickFrom:'<span class="stepn">1</span>Pick from your inventory:',pickTo:'<span class="stepn">2</span>Choose the target gift:',invTitle:'My Gifts',sellAll:'Sell all',topupBtn:'+ Top up',stOpened:'Cases opened',stBest:'Best win',stGifts:'Gifts',promoTitle:'🎟 Promo code',codes:'Codes:',promoPh:'Enter promo code...',inviteTitle:'👥 Invite friends',inviteDesc:'Get <b>+25 ⭐</b> bonus for every friend!',inviteBtn:'🔗 Send link to a friend',topupTitle:'⭐ Top up balance',pk1:'Starter',pk2:'Popular',pk3:'Pro pack',pk4:'VIP pack',bonus:'BONUS',close:'Close',congrats:'🎉 CONGRATULATIONS!',keep:'Keep',sell:'Sell',nUpg:'Upgrade',nCases:'Cases',nInv:'Inventory',nProf:'Profile',langTitle:'🌐 Language',b_BEPUL:'FREE',b_YANGI:'NEW',top:'Top prize:',open:'Open',freeLeft:'⏳ {h}h {m}m left',invEmpty:'Inventory is empty.<br>Open a case to win a gift!',upgEmpty:'Open a case and win a gift first',tPickFirst:'Pick a gift from your inventory first',tNoHigher:'No higher-value target',uBoth:'⚠️ Pick a gift on both sides!',uHigher:'❌ The target must be worth more!',uWin:'🎉 SUCCESS! You won {e} {n}!',uLose:'💥 Too bad, the upgrade failed!',tNotReady:'⏳ Free case isn’t ready yet',chanceW:'Chance:',pUsed:'❌ This promo code was already used!',pOk:'✅ +{n} ⭐ added to your balance!',pBad:'❌ Invalid promo code!',tBal:'⭐ +{a} added to balance',value:'Value: {p} ⭐',r_common:'COMMON',r_rare:'RARE',r_epic:'EPIC',r_legendary:'LEGENDARY',tSold:'💰 All sold: +{s} ⭐',shareText:'🎁 Giftory — open cases and win rare Telegram gifts!',lvl:'Lvl',upgFrom:'Your gift',upgTo:'Target',skip:'⏩ Skip',multiTitle:'🎉 {n} cases opened!',keepAll:'Keep',sellThese:'Sell +{s} ⭐'}
+uz:{pfBal:'Balans',pfTopup:'To‘ldirish',pfInv:'Inventar',pfPromo:'Promokod',pfActivate:'Faollashtirish',pfFriends:'Do‘stlar',pfFriendsD:'Har bir do‘st uchun +25 ⭐',pfInvite:'Taklif qilish',pfLeft:'yana {n} keys',pfMax:'Eng yuqori daraja',pfRanks:'Yangi,Bronza,Kumush,Oltin,Platina,Olmos',setTitle:'⚙️ Sozlamalar',setLang:'🌐 Til',setSound:'🔊 Ovoz effektlari',tapHint:'Bosing — ichiga kiring',cpIn:'Keys ichida',gMatSub:'Ichma-ich keys: olasanmi yoki tavakkal qilasanmi?',mStart:'Boshlash',mTake:'Olish',mRisk:'Ochish',mChance:'Keyingi qutida omad: <b>{p}%</b> • bo‘lmasa hammasi yo‘qoladi',mCrack:'💥 Qutini yorib yubordi! Hammasi yo‘qoldi',mGot:'✅ Inventarga qo‘shildi: {n}',mIntro:'Quti ichidan sovg‘a chiqadi. Olasanmi yoki keyingi kichik qutini ochib tavakkal qilasanmi?',mMax:'🏆 Oxirgi qutigacha yetding!',mAgain:'Qayta o‘ynash',nGames:'O‘yinlar',gTitle:'🎮 O‘yinlar',gMinesSub:'Bomba chiqmasa — yutuq o‘sadi',gSoon:'Tez kunda',gNext:'Keyingi',gWin:'Yutuq',gBet:'Stavka',gMinesCnt:'Minalar',gStart:'O‘yinni boshlash',gCash:'Olish',gLose:'💥 Bomba! Stavka yo‘qoldi',gWonT:'🎉 Yutdingiz: +{a} ⭐',gFinishFirst:'Avval o‘yinni tugating',gPick:'Katakni tanlang',player:'O‘yinchi',casesTitle:'🔥 Premium Keyslar',peekHint:'👁 — ichini ko‘rish',chance:'SHANS',upgBtn:'⚡ UPGRADE QILISH',pickFrom:'<span class="stepn">1</span>Inventaringizdan tanlang:',pickTo:'<span class="stepn">2</span>Maqsad sovg‘asini tanlang:',invTitle:'Sovg‘alarim',sellAll:'Hammasini sotish',topupBtn:'+ To‘ldirish',stOpened:'Ochilgan keys',stBest:'Eng katta yutuq',stGifts:'Sovg‘alar',promoTitle:'🎟 Promokod',codes:'Kodlar:',promoPh:'Promokod yozing...',inviteTitle:'👥 Do‘stlarni taklif qilish',inviteDesc:'Har bir do‘st uchun <b>+25 ⭐</b> bonus!',inviteBtn:'🔗 Do‘stga havola yuborish',topupTitle:'⭐ Balansni to‘ldirish',pk1:'Boshlang‘ich',pk2:'Ommabop',pk3:'Pro paket',pk4:'VIP paket',bonus:'BONUS',close:'Yopish',congrats:'🎉 TABRIKLAYMIZ!',keep:'Olib qolish',sell:'Sotish',nUpg:'Upgrade',nCases:'Keyslar',nInv:'Inventar',nProf:'Profil',langTitle:'🌐 Til',b_BEPUL:'BEPUL',b_YANGI:'YANGI',top:'Top sovg‘a:',open:'Ochish',freeLeft:'⏳ {h}s {m}d qoldi',invEmpty:'Inventar bo‘sh.<br>Keyslar ochib sovg‘a yuting!',upgEmpty:'Avval keys ochib sovg‘a yuting',tPickFirst:'Avval inventardan sovg‘a tanlang',tNoHigher:'Bundan qimmatroq maqsad yo‘q',uBoth:'⚠️ Ikkala tomondan ham sovg‘a tanlang!',uHigher:'❌ Maqsad sovg‘asi qimmatroq bo‘lishi kerak!',uWin:'🎉 MUVAFFAQIYAT! {e} {n} yutdingiz!',uLose:'💥 Afsus, upgrade o‘xshamadi!',tNotReady:'⏳ Bepul keys hali tayyor emas',chanceW:'Ehtimol:',pUsed:'❌ Bu promokod allaqachon ishlatilgan!',pOk:'✅ +{n} ⭐ balansingizga qo‘shildi!',pBad:'❌ Noto‘g‘ri promokod!',tBal:'⭐ +{a} balansga qo‘shildi',value:'Qiymati: {p} ⭐',r_common:'ODDIY',r_rare:'NOYOB',r_epic:'EPIK',r_legendary:'AFSONAVIY',tSold:'💰 Hammasi sotildi: +{s} ⭐',shareText:'🎁 Giftory — keyslar ochib noyob Telegram sovg‘alar yutib ol!',lvl:'Lvl',upgFrom:'Sovg‘angiz',upgTo:'Maqsad',skip:'⏩ O‘tkazish',multiTitle:'🎉 {n} ta keys ochildi!',keepAll:'Olib qolish',sellThese:'Sotish +{s} ⭐'},
+ru:{pfBal:'Баланс',pfTopup:'Пополнить',pfInv:'Инвентарь',pfPromo:'Промокод',pfActivate:'Активировать',pfFriends:'Друзья',pfFriendsD:'+25 ⭐ за каждого друга',pfInvite:'Пригласить',pfLeft:'ещё {n} кейсов',pfMax:'Максимальный ранг',pfRanks:'Новичок,Бронза,Серебро,Золото,Платина,Алмаз',setTitle:'⚙️ Настройки',setLang:'🌐 Язык',setSound:'🔊 Звуковые эффекты',tapHint:'Нажмите, чтобы войти',cpIn:'Внутри кейса',gMatSub:'Матрёшка-кейс: забрать или рискнуть?',mStart:'Начать',mTake:'Забрать',mRisk:'Открыть',mChance:'Шанс на следующую коробку: <b>{p}%</b> • иначе всё сгорит',mCrack:'💥 Коробка треснула! Всё потеряно',mGot:'✅ Добавлено в инвентарь: {n}',mIntro:'Из коробки выпадет подарок. Забрать или рискнуть и открыть следующую?',mMax:'🏆 Дошёл до последней коробки!',mAgain:'Играть снова',nGames:'Игры',gTitle:'🎮 Игры',gMinesSub:'Нет бомбы — выигрыш растёт',gSoon:'Скоро',gNext:'Следующий',gWin:'Выигрыш',gBet:'Ставка',gMinesCnt:'Мины',gStart:'Начать игру',gCash:'Забрать',gLose:'💥 Бомба! Ставка потеряна',gWonT:'🎉 Выигрыш: +{a} ⭐',gFinishFirst:'Сначала завершите игру',gPick:'Выберите клетку',player:'Игрок',casesTitle:'🔥 Премиум кейсы',peekHint:'👁 — что внутри',chance:'ШАНС',upgBtn:'⚡ УЛУЧШИТЬ',pickFrom:'<span class="stepn">1</span>Выберите из инвентаря:',pickTo:'<span class="stepn">2</span>Выберите цель:',invTitle:'Мои подарки',sellAll:'Продать всё',topupBtn:'+ Пополнить',stOpened:'Открыто кейсов',stBest:'Лучший выигрыш',stGifts:'Подарки',promoTitle:'🎟 Промокод',codes:'Коды:',promoPh:'Введите промокод...',inviteTitle:'👥 Пригласить друзей',inviteDesc:'За каждого друга <b>+25 ⭐</b> бонус!',inviteBtn:'🔗 Отправить ссылку другу',topupTitle:'⭐ Пополнение баланса',pk1:'Стартовый',pk2:'Популярный',pk3:'Про пакет',pk4:'VIP пакет',bonus:'БОНУС',close:'Закрыть',congrats:'🎉 ПОЗДРАВЛЯЕМ!',keep:'Оставить',sell:'Продать',nUpg:'Улучшение',nCases:'Кейсы',nInv:'Инвентарь',nProf:'Профиль',langTitle:'🌐 Язык',b_BEPUL:'БЕСПЛАТНО',b_YANGI:'НОВИНКА',top:'Топ-приз:',open:'Открыть',freeLeft:'⏳ ещё {h}ч {m}м',invEmpty:'Инвентарь пуст.<br>Откройте кейс и выиграйте подарок!',upgEmpty:'Сначала откройте кейс и выиграйте подарок',tPickFirst:'Сначала выберите подарок из инвентаря',tNoHigher:'Нет цели дороже',uBoth:'⚠️ Выберите подарки с обеих сторон!',uHigher:'❌ Цель должна стоить дороже!',uWin:'🎉 УСПЕХ! Вы выиграли {e} {n}!',uLose:'💥 Увы, улучшение не удалось!',tNotReady:'⏳ Бесплатный кейс ещё не готов',chanceW:'Шанс:',pUsed:'❌ Этот промокод уже использован!',pOk:'✅ +{n} ⭐ добавлено на баланс!',pBad:'❌ Неверный промокод!',tBal:'⭐ +{a} зачислено на баланс',value:'Стоимость: {p} ⭐',r_common:'ОБЫЧНЫЙ',r_rare:'РЕДКИЙ',r_epic:'ЭПИЧЕСКИЙ',r_legendary:'ЛЕГЕНДАРНЫЙ',tSold:'💰 Всё продано: +{s} ⭐',shareText:'🎁 Giftory — открывай кейсы и выигрывай редкие подарки Telegram!',lvl:'Ур.',upgFrom:'Ваш подарок',upgTo:'Цель',skip:'⏩ Пропустить',multiTitle:'🎉 Открыто кейсов: {n}!',keepAll:'Оставить',sellThese:'Продать +{s} ⭐'},
+en:{pfBal:'Balance',pfTopup:'Top up',pfInv:'Inventory',pfPromo:'Promo code',pfActivate:'Activate',pfFriends:'Friends',pfFriendsD:'+25 ⭐ for every friend',pfInvite:'Invite',pfLeft:'{n} more cases',pfMax:'Max rank',pfRanks:'Rookie,Bronze,Silver,Gold,Platinum,Diamond',setTitle:'⚙️ Settings',setLang:'🌐 Language',setSound:'🔊 Sound effects',tapHint:'Tap to go inside',cpIn:'Inside the case',gMatSub:'Nested cases: cash out or risk it?',mStart:'Start',mTake:'Take',mRisk:'Open',mChance:'Chance for the next box: <b>{p}%</b> • otherwise you lose it all',mCrack:'💥 The box cracked! Everything lost',mGot:'✅ Added to inventory: {n}',mIntro:'A gift drops out of the box. Take it, or risk opening the next smaller one?',mMax:'🏆 You reached the last box!',mAgain:'Play again',nGames:'Games',gTitle:'🎮 Games',gMinesSub:'No bomb — winnings grow',gSoon:'Soon',gNext:'Next',gWin:'Win',gBet:'Bet',gMinesCnt:'Mines',gStart:'Start game',gCash:'Cash out',gLose:'💥 Bomb! Bet lost',gWonT:'🎉 You won: +{a} ⭐',gFinishFirst:'Finish the game first',gPick:'Pick a tile',player:'Player',casesTitle:'🔥 Premium Cases',peekHint:'👁 — see inside',chance:'CHANCE',upgBtn:'⚡ UPGRADE',pickFrom:'<span class="stepn">1</span>Pick from your inventory:',pickTo:'<span class="stepn">2</span>Choose the target gift:',invTitle:'My Gifts',sellAll:'Sell all',topupBtn:'+ Top up',stOpened:'Cases opened',stBest:'Best win',stGifts:'Gifts',promoTitle:'🎟 Promo code',codes:'Codes:',promoPh:'Enter promo code...',inviteTitle:'👥 Invite friends',inviteDesc:'Get <b>+25 ⭐</b> bonus for every friend!',inviteBtn:'🔗 Send link to a friend',topupTitle:'⭐ Top up balance',pk1:'Starter',pk2:'Popular',pk3:'Pro pack',pk4:'VIP pack',bonus:'BONUS',close:'Close',congrats:'🎉 CONGRATULATIONS!',keep:'Keep',sell:'Sell',nUpg:'Upgrade',nCases:'Cases',nInv:'Inventory',nProf:'Profile',langTitle:'🌐 Language',b_BEPUL:'FREE',b_YANGI:'NEW',top:'Top prize:',open:'Open',freeLeft:'⏳ {h}h {m}m left',invEmpty:'Inventory is empty.<br>Open a case to win a gift!',upgEmpty:'Open a case and win a gift first',tPickFirst:'Pick a gift from your inventory first',tNoHigher:'No higher-value target',uBoth:'⚠️ Pick a gift on both sides!',uHigher:'❌ The target must be worth more!',uWin:'🎉 SUCCESS! You won {e} {n}!',uLose:'💥 Too bad, the upgrade failed!',tNotReady:'⏳ Free case isn’t ready yet',chanceW:'Chance:',pUsed:'❌ This promo code was already used!',pOk:'✅ +{n} ⭐ added to your balance!',pBad:'❌ Invalid promo code!',tBal:'⭐ +{a} added to balance',value:'Value: {p} ⭐',r_common:'COMMON',r_rare:'RARE',r_epic:'EPIC',r_legendary:'LEGENDARY',tSold:'💰 All sold: +{s} ⭐',shareText:'🎁 Giftory — open cases and win rare Telegram gifts!',lvl:'Lvl',upgFrom:'Your gift',upgTo:'Target',skip:'⏩ Skip',multiTitle:'🎉 {n} cases opened!',keepAll:'Keep',sellThese:'Sell +{s} ⭐'}
 };
 const GN = {
 ru:{'Torch':'Факел','Gift':'Подарок','Heart':'Сердечко','Bear':'Мишка','Rose':'Роза','Cake':'Торт','Diamond':'Алмаз','Ring':'Кольцо','Bouquet':'Букет','Champagne':'Шампанское','Trophy':'Кубок','Rocket':'Ракета','Yurakcha':'Сердечко','Ayiqcha':'Мишка','Atirgul':'Роза','Tort':'Торт','Olmos':'Алмаз','Uzuk':'Кольцо'},
@@ -733,7 +781,7 @@ function tone(type, f, dur, vol, when=0, f2){
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
   o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur);
 }
-function toggleSound(){ soundOn = !soundOn; syncSoundBtns(); if (soundOn) { playClick(); startMusic(); } else stopMusic(); }
+function toggleSound(){ soundOn = !soundOn; syncSoundBtns(); if (soundOn) playClick(); }
 const playClick = () => tone('sine', 520, .05, .08);
 // ===== v17: kengaytirilgan ovozlar + musiqa =====
 function noiseBurst(dur, vol, f1, f2, when=0){
@@ -754,24 +802,7 @@ function playFanfare(r){
   if (r === 'legendary') { [2093, 2637, 3136, 4186].forEach((f,i) => tone('sine', f, .5, .06, .7 + i*.07));
     [523.25, 659.25, 783.99].forEach(f => tone('sawtooth', f, 1.1, .05, .62)); }
 }
-let musicOn = localStorage.getItem('giftory_music') !== '0', musicTimer = null, musicStep = 0, musicGain = null;
-const CHORDS = [[220,261.63,329.63],[174.61,220,261.63],[130.81,164.81,196],[196,246.94,293.66]];
-function musicBar(){
-  if (!musicOn || !soundOn || document.hidden) return;
-  const c = getAudio(), t = c.currentTime + .05, ch = CHORDS[musicStep % 4], len = 3.2;
-  ch.forEach(f => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f;
-    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.022, t + .9); g.gain.linearRampToValueAtTime(.0001, t + len);
-    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + len + .05); });
-  [0,1,2,1,2,1].forEach((k,i) => { const o = c.createOscillator(), g = c.createGain(), tt = t + i*.5; o.type = 'triangle'; o.frequency.value = ch[k]*2;
-    g.gain.setValueAtTime(.03, tt); g.gain.exponentialRampToValueAtTime(.0001, tt + .45); o.connect(g); g.connect(c.destination); o.start(tt); o.stop(tt + .5); });
-  musicStep++;
-}
-function startMusic(){ if (musicTimer || !musicOn || !soundOn) return; musicBar(); musicTimer = setInterval(musicBar, 3200); }
-function stopMusic(){ clearInterval(musicTimer); musicTimer = null; }
-function toggleMusic(){ musicOn = !musicOn; localStorage.setItem('giftory_music', musicOn ? '1' : '0'); syncSoundBtns(); musicOn ? (playClick(), startMusic()) : stopMusic(); }
-function syncSoundBtns(){ document.getElementById('musicToggle').classList.toggle('off', !musicOn || !soundOn); document.getElementById('soundToggle').innerText = soundOn ? '🔊' : '🔇'; }
-document.addEventListener('pointerdown', () => startMusic(), {once:true});
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopMusic(); else startMusic(); });
+function syncSoundBtns(){ document.getElementById('soundToggle').innerText = soundOn ? '🔊' : '🔇'; }
 
 const playTick = (p=680) => tone('triangle', p, .045, .1);
 const playLose = () => tone('sawtooth', 280, .45, .14, 0, 95);
@@ -930,17 +961,17 @@ const TARGET_GIFTS = [
 ];
 const POOLS = {
   free:[{name:"Heart",emoji:"💝",price:15,rarity:"common",w:55},{name:"Bear",emoji:"🧸",price:15,rarity:"rare",w:30},{name:"Rose",emoji:"🌹",price:25,rarity:"epic",w:15}],
-  starter:[{name:"Bear",emoji:"🧸",price:15,rarity:"common",w:55},{name:"Rose",emoji:"🌹",price:25,rarity:"rare",w:30},{name:"Bouquet",emoji:"💐",price:50,rarity:"epic",w:12},{name:"Diamond",emoji:"💎",price:100,rarity:"legendary",w:3}],
-  cyber:[{name:"Champagne",emoji:"🍾",price:50,rarity:"common",w:35},{name:"Rocket",emoji:"🚀",price:50,rarity:"rare",w:35},{name:"Ring",emoji:"💍",price:100,rarity:"epic",w:24},{name:"Astral Shard",emoji:"🔮",price:300,rarity:"legendary",w:6}],
-  durov:[{name:"Trophy",emoji:"🏆",price:100,rarity:"common",w:52},{name:"Perfume Bottle",emoji:"🧴",price:120,rarity:"rare",w:30},{name:"Swiss Watch",emoji:"⌚",price:240,rarity:"epic",w:16},{name:"Durov's Cap",emoji:"🧢",price:900,rarity:"legendary",w:2}],
-  pepe:[{name:"Loot Bag",emoji:"💰",price:150,rarity:"common",w:52},{name:"Torch",emoji:"🗽",price:358,rarity:"rare",w:33},{name:"Precious Peach",emoji:"🍑",price:600,rarity:"epic",w:13},{name:"Plush Pepe",emoji:"🐸",price:1500,rarity:"legendary",w:2}],
-  royal:[{name:"Swiss Watch",emoji:"⌚",price:240,rarity:"common",w:45},{name:"Heart Locket",emoji:"📿",price:450,rarity:"rare",w:35},{name:"Precious Peach",emoji:"🍑",price:600,rarity:"epic",w:15},{name:"Plush Pepe",emoji:"🐸",price:1500,rarity:"legendary",w:5}]
+  starter:[{name:"Bear",emoji:"🧸",price:15,rarity:"common",w:64},{name:"Rose",emoji:"🌹",price:25,rarity:"rare",w:24},{name:"Bouquet",emoji:"💐",price:50,rarity:"epic",w:9},{name:"Diamond",emoji:"💎",price:100,rarity:"legendary",w:3}],
+  cyber:[{name:"Rose",emoji:"🌹",price:25,rarity:"common",w:44},{name:"Champagne",emoji:"🍾",price:50,rarity:"rare",w:23},{name:"Rocket",emoji:"🚀",price:50,rarity:"rare",w:23},{name:"Ring",emoji:"💍",price:100,rarity:"epic",w:9},{name:"Astral Shard",emoji:"🔮",price:300,rarity:"legendary",w:1}],
+  durov:[{name:"Cake",emoji:"🎂",price:50,rarity:"common",w:54},{name:"Trophy",emoji:"🏆",price:100,rarity:"rare",w:27},{name:"Perfume Bottle",emoji:"🧴",price:120,rarity:"epic",w:12},{name:"Swiss Watch",emoji:"⌚",price:240,rarity:"epic",w:6},{name:"Durov's Cap",emoji:"🧢",price:900,rarity:"legendary",w:1}],
+  pepe:[{name:"Trophy",emoji:"🏆",price:100,rarity:"common",w:70},{name:"Loot Bag",emoji:"💰",price:150,rarity:"rare",w:22},{name:"Torch",emoji:"🗽",price:358,rarity:"epic",w:6},{name:"Precious Peach",emoji:"🍑",price:600,rarity:"legendary",w:1.7},{name:"Plush Pepe",emoji:"🐸",price:1500,rarity:"legendary",w:0.3}],
+  royal:[{name:"Swiss Watch",emoji:"⌚",price:240,rarity:"common",w:74.4},{name:"Astral Shard",emoji:"🔮",price:300,rarity:"rare",w:17},{name:"Heart Locket",emoji:"📿",price:450,rarity:"epic",w:5.5},{name:"Precious Peach",emoji:"🍑",price:600,rarity:"legendary",w:2.6},{name:"Plush Pepe",emoji:"🐸",price:1500,rarity:"legendary",w:0.5}]
 };
 const CASES = [
   {id:'free',  title:'Daily Box',   cost:0,   badge:'BEPUL', bcls:'',     btn:'free', a:'#10b981', b:'#047857', glow:'#10b981', icon:'gift'},
-  {id:'starter',title:'Starter Box',cost:15, badge:'YANGI', bcls:'rare', btn:'',     a:'#3b82f6', b:'#1e3a8a', glow:'#3b82f6', icon:'bolt'},
-  {id:'cyber', title:'Cyber Punk',  cost:35,  badge:'HOT',   bcls:'hot',  btn:'pink', a:'#ec4899', b:'#6d1a52', glow:'#ec4899', icon:'invader'},
-  {id:'durov', title:'Durov Vault', cost:75,  badge:'RARE',  bcls:'rare', btn:'epic', a:'#2fb7e8', b:'#4c1d95', glow:'#a855f7', icon:'shield'},
+  {id:'starter',title:'Starter Box',cost:25, badge:'YANGI', bcls:'rare', btn:'',     a:'#3b82f6', b:'#1e3a8a', glow:'#3b82f6', icon:'bolt'},
+  {id:'cyber', title:'Cyber Punk',  cost:50,  badge:'HOT',   bcls:'hot',  btn:'pink', a:'#ec4899', b:'#6d1a52', glow:'#ec4899', icon:'invader'},
+  {id:'durov', title:'Durov Vault', cost:100,  badge:'RARE',  bcls:'rare', btn:'epic', a:'#2fb7e8', b:'#4c1d95', glow:'#a855f7', icon:'shield'},
   {id:'pepe',  title:'Pepe Universe',cost:150,badge:'MYTHIC',bcls:'vip',  btn:'vip',  a:'#84cc16', b:'#365314', glow:'#a3e635', icon:'frog', vip:true},
   {id:'royal', title:'Royal Dragon',cost:300, badge:'GOD TIER',bcls:'vip',btn:'vip',  a:'#fbbf24', b:'#92400e', glow:'#fbbf24', icon:'dragon', vip:true}
 ];
@@ -991,6 +1022,16 @@ function renderCases(){
 }
 
 /* ---------- State / render ---------- */
+const RANK_AT = [0, 10, 30, 70, 150, 300];
+function renderProfile(){
+  const bal = document.getElementById('profBal'); if (!bal) return; bal.innerText = state.bal;
+  const names = T('pfRanks').split(','), o = state.opened; let r = 0; RANK_AT.forEach((v, i) => { if (o >= v) r = i; });
+  const last = r >= RANK_AT.length - 1, from = RANK_AT[r], to = last ? from : RANK_AT[r + 1];
+  document.getElementById('pfMedal').innerText = r + 1;
+  document.getElementById('pfRankName').innerText = last ? names[r] : names[r] + ' → ' + names[r + 1];
+  document.getElementById('pfRankLeft').innerText = last ? T('pfMax') : T('pfLeft', {n: to - o});
+  document.getElementById('pfBar').style.width = (last ? 100 : Math.round((o - from) / (to - from) * 100)) + '%';
+}
 function save(){
   localStorage.setItem('giftory_v7', JSON.stringify(state));
   document.getElementById('bal').innerText = state.bal;
@@ -1000,7 +1041,7 @@ function save(){
   document.getElementById('invCount').innerText = state.inv.length;
   document.getElementById('userRank').innerText = `${T('lvl')} ${Math.floor(state.opened/5)+1}`;
   document.getElementById('xpBar').style.width = ((state.opened % 5) / 5 * 100) + '%';
-  updateFreeBtn(); renderInv(); renderUpgradeLists();
+  updateFreeBtn(); renderInv(); renderUpgradeLists(); renderProfile();
 }
 function updateFreeBtn(){
   const diff = 86400000 - (Date.now() - state.lastFree);
