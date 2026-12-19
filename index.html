@@ -1354,6 +1354,524 @@ renderCases();
 buildTrack(POOLS.starter, POOLS.starter[0], 0);
 save();
 moveNav();
+  (() => {
+  const STORAGE_KEY = 'giftory_state_v1';
+
+  // Rasmlaringizni shu yerga ulang (URL, nisbiy yo'l yoki generatsiya qilingan rasm manzili)
+  const ASSETS = {
+    cases: {
+      starter: '/assets/case-starter.png',
+      pepe: '/assets/case-pepe.png',
+      royal: '/assets/case-royal.png',
+    },
+    items: {
+      cap: '/assets/item-cap.png',
+      pepe: '/assets/item-pepe.png',
+      star: '/assets/item-star.png',
+      diamond: '/assets/item-diamond.png',
+    },
+    games: {
+      pepeTap: '/assets/game-pepe-tap.png',
+      matryoshka: '/assets/game-matryoshka.png',
+      mines: '/assets/game-mines.png',
+    },
+  };
+
+  const PROMO_CODES = {
+    GIFTORY: 250,
+    START2026: 500,
+    PEPE777: 777,
+  };
+
+  const CATALOG_ITEMS = [
+    { id: 'cap', name: 'Telegram Cap', value: 120, rarity: 'common', img: ASSETS.items.cap },
+    { id: 'pepe', name: 'Pepe Plush', value: 300, rarity: 'rare', img: ASSETS.items.pepe },
+    { id: 'star', name: 'Golden Star', value: 650, rarity: 'epic', img: ASSETS.items.star },
+    { id: 'diamond', name: 'Diamond Gift', value: 1500, rarity: 'legendary', img: ASSETS.items.diamond },
+  ];
+
+  const CASES = [
+    {
+      id: 'starter',
+      title: 'Starter Keys',
+      price: 100,
+      img: ASSETS.cases.starter,
+      pool: ['cap', 'pepe', 'star'],
+    },
+    {
+      id: 'pepe',
+      title: 'Pepe Box',
+      price: 250,
+      img: ASSETS.cases.pepe,
+      pool: ['cap', 'pepe', 'star', 'diamond'],
+    },
+    {
+      id: 'royal',
+      title: 'Royal Vault',
+      price: 600,
+      img: ASSETS.cases.royal,
+      pool: ['pepe', 'star', 'diamond'],
+    },
+  ];
+
+  const defaultState = () => ({
+    tab: 'cases',
+    lang: 'uz',
+    balance: 1000,
+    energy: 100,
+    maxEnergy: 100,
+    tapPower: 1,
+    tapLevel: 1,
+    usedPromos: [],
+    inventory: [],
+    selectedCaseId: CASES[0].id,
+    openMode: 1, // 1 yoki 5
+    upgradeItemId: null,
+    upgradeChance: 50,
+    mines: {
+      bet: 100,
+      minesCount: 3,
+      active: false,
+      revealed: [],
+      bombs: [],
+      multiplier: 1,
+    },
+    matryoshka: {
+      bet: 100,
+      stage: 0,
+      active: false,
+      trapStage: -1,
+    },
+  });
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      return { ...defaultState(), ...JSON.parse(raw) };
+    } catch {
+      return defaultState();
+    }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.warn('Save error:', e);
+    }
+    renderBalance();
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return console.log(msg);
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function openModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) modal.classList.add('open');
+  }
+
+  function closeModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) modal.classList.remove('open');
+  }
+
+  function switchTab(tabName) {
+    state.tab = tabName;
+    save();
+
+    document.querySelectorAll('[data-screen]').forEach((el) => {
+      el.classList.toggle('active', el.dataset.screen === tabName);
+    });
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+
+    if (tabName === 'cases') renderCases();
+    if (tabName === 'inventory') renderInventory();
+    if (tabName === 'upgrade') renderUpgrade();
+    if (tabName === 'games') renderGames();
+  }
+
+  function renderBalance() {
+    document.querySelectorAll('[data-balance]').forEach((el) => {
+      el.textContent = Math.floor(state.balance).toLocaleString('uz-UZ');
+    });
+  }
+
+  function pickWeightedItem(poolIds) {
+    const pool = CATALOG_ITEMS.filter((i) => poolIds.includes(i.id));
+    const weights = pool.map((i) => 1 / Math.sqrt(i.value));
+    const total = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < pool.length; i++) {
+      r -= weights[i];
+      if (r <= 0) return pool[i];
+    }
+    return pool[pool.length - 1];
+  }
+
+  function renderCases() {
+    const grid = document.getElementById('casesGrid');
+    if (!grid) return;
+
+    grid.innerHTML = CASES.map((c) => `
+      <div class="case-card ${c.id === state.selectedCaseId ? 'selected' : ''}" data-case-id="${c.id}">
+        <img src="${c.img}" alt="${c.title}" loading="lazy" />
+        <div class="case-title">${c.title}</div>
+        <div class="case-price">${c.price} ⭐</div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('[data-case-id]').forEach((card) => {
+      card.addEventListener('click', () => {
+        state.selectedCaseId = card.dataset.caseId;
+        save();
+        renderCases();
+        renderCasePreview();
+      });
+    });
+
+    renderCasePreview();
+  }
+
+  function renderCasePreview() {
+    const box = document.getElementById('casePreview');
+    const c = CASES.find((x) => x.id === state.selectedCaseId) || CASES[0];
+    if (!box || !c) return;
+
+    const drops = c.pool
+      .map((id) => CATALOG_ITEMS.find((i) => i.id === id))
+      .filter(Boolean);
+
+    box.innerHTML = `
+      <div class="case-drops">
+        ${drops.map((d) => `
+          <div class="drop-chip">
+            <img src="${d.img}" alt="${d.name}" />
+            <span>${d.name} (${d.value})</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function spinCase(count = state.openMode) {
+    const c = CASES.find((x) => x.id === state.selectedCaseId) || CASES[0];
+    const totalCost = c.price * count;
+
+    if (state.balance < totalCost) {
+      return toast("Balans yetarli emas!");
+    }
+
+    state.balance -= totalCost;
+    const won = Array.from({ length: count }, () => {
+      const base = pickWeightedItem(c.pool);
+      return {
+        uid: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        ...base,
+      };
+    });
+
+    const reel = document.getElementById('rouletteTrack');
+    if (reel) {
+      const items = Array.from({ length: 18 }, () => pickWeightedItem(c.pool));
+      items[14] = won[0];
+      reel.style.transition = 'none';
+      reel.style.transform = 'translateX(0)';
+      reel.innerHTML = items.map((it) => `
+        <div class="reel-item"><img src="${it.img}" alt="${it.name}" /></div>
+      `).join('');
+      requestAnimationFrame(() => {
+        reel.style.transition = 'transform 1.4s cubic-bezier(0.12, 0.85, 0.2, 1)';
+        reel.style.transform = 'translateX(-1120px)';
+      });
+    }
+
+    setTimeout(() => {
+      state.inventory.unshift(...won);
+      save();
+      renderInventory();
+      toast(`Yutuq: ${won.map((w) => w.name).join(', ')}`);
+    }, 1450);
+  }
+
+  // --- PEPE TAP ---
+  function tapPepe() {
+    if (state.energy < state.tapPower) return toast("Energiya tugadi!");
+    state.energy -= state.tapPower;
+    state.balance += state.tapPower;
+    save();
+    renderGames();
+  }
+
+  function upgradeTap() {
+    const cost = state.tapLevel * 200;
+    if (state.balance < cost) return toast("Upgrade uchun balans yetarli emas!");
+    state.balance -= cost;
+    state.tapLevel += 1;
+    state.tapPower += 1;
+    save();
+    renderGames();
+    toast(`Pepe Tap Lv.${state.tapLevel}!`);
+  }
+
+  setInterval(() => {
+    if (state.energy < state.maxEnergy) {
+      state.energy = Math.min(state.maxEnergy, state.energy + 1);
+      save();
+    }
+  }, 1500);
+
+  // --- MINES ---
+  function startMines() {
+    const bet = Math.max(10, Number(state.mines.bet) || 100);
+    if (state.balance < bet) return toast("Balans yetarli emas!");
+
+    state.balance -= bet;
+    const count = Math.min(20, Math.max(1, Number(state.mines.minesCount) || 3));
+    const bombs = new Set();
+    while (bombs.size < count) {
+      bombs.add(Math.floor(Math.random() * 25));
+    }
+
+    state.mines = {
+      bet,
+      minesCount: count,
+      active: true,
+      revealed: [],
+      bombs: [...bombs],
+      multiplier: 1,
+    };
+    save();
+    renderGames();
+  }
+
+  function revealMine(idx) {
+    const m = state.mines;
+    if (!m.active || m.revealed.includes(idx)) return;
+
+    if (m.bombs.includes(idx)) {
+      m.active = false;
+      m.revealed.push(idx);
+      save();
+      renderGames();
+      toast("Mina chiqdi! Yutqazdingiz.");
+      return;
+    }
+
+    m.revealed.push(idx);
+    m.multiplier = Number((m.multiplier * 1.22).toFixed(2));
+    save();
+    renderGames();
+  }
+
+  function cashoutMines() {
+    const m = state.mines;
+    if (!m.active || m.revealed.length === 0) return;
+    const payout = Math.floor(m.bet * m.multiplier);
+    state.balance += payout;
+    m.active = false;
+    save();
+    renderGames();
+    toast(`Cashout: +${payout} ⭐`);
+  }
+
+  // --- MATRYOSHKA ---
+  function startMatryoshka() {
+    const bet = Math.max(10, Number(state.matryoshka.bet) || 100);
+    if (state.balance < bet) return toast("Balans yetarli emas!");
+
+    state.balance -= bet;
+    state.matryoshka = {
+      bet,
+      stage: 0,
+      active: true,
+      trapStage: Math.floor(Math.random() * 4) + 1,
+    };
+    save();
+    renderGames();
+  }
+
+  function openMatryoshka() {
+    const g = state.matryoshka;
+    if (!g.active) return;
+    g.stage += 1;
+
+    if (g.stage >= g.trapStage) {
+      g.active = false;
+      save();
+      renderGames();
+      toast("Ichidan bo'sh chiqdi!");
+      return;
+    }
+
+    const payout = Math.floor(g.bet * (1 + g.stage * 0.45));
+    state.balance += payout;
+    g.active = false;
+    save();
+    renderGames();
+    toast(`Matryoshka yutug'i: +${payout} ⭐`);
+  }
+
+  // --- UPGRADE ---
+  function renderUpgrade() {
+    const wrap = document.getElementById('upgradeList');
+    if (!wrap) return;
+    wrap.innerHTML = state.inventory.map((it) => `
+      <button class="inv-pick ${state.upgradeItemId === it.uid ? 'active' : ''}" data-uid="${it.uid}">
+        <img src="${it.img}" alt="${it.name}" />
+        <span>${it.name} (${it.value})</span>
+      </button>
+    `).join('') || '<p>Inventar bo‘sh.</p>';
+
+    wrap.querySelectorAll('[data-uid]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.upgradeItemId = btn.dataset.uid;
+        save();
+        renderUpgrade();
+      });
+    });
+  }
+
+  function runUpgrade() {
+    const idx = state.inventory.findIndex((i) => i.uid === state.upgradeItemId);
+    if (idx === -1) return toast("Avval sovg‘a tanlang!");
+
+    const item = state.inventory[idx];
+    const roll = Math.random() * 100;
+    state.inventory.splice(idx, 1);
+
+    if (roll <= state.upgradeChance) {
+      const upgraded = {
+        ...item,
+        uid: `${Date.now()}_up`,
+        value: Math.floor(item.value * 1.8),
+        name: `${item.name} +`,
+      };
+      state.inventory.unshift(upgraded);
+      toast(`Upgrade muvaffaqiyatli: ${upgraded.name}`);
+    } else {
+      toast("Upgrade o‘tmadi.");
+    }
+
+    state.upgradeItemId = null;
+    save();
+    renderUpgrade();
+    renderInventory();
+  }
+
+  // --- INVENTORY & PROMO ---
+  function renderInventory() {
+    const list = document.getElementById('inventoryList');
+    if (!list) return;
+
+    list.innerHTML = state.inventory.map((it) => `
+      <div class="inv-card">
+        <img src="${it.img}" alt="${it.name}" />
+        <div>${it.name}</div>
+        <button data-sell="${it.uid}">Sotish (${it.value})</button>
+      </div>
+    `).join('') || '<p>Hozircha sovg‘a yo‘q.</p>';
+
+    list.querySelectorAll('[data-sell]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = state.inventory.findIndex((x) => x.uid === btn.dataset.sell);
+        if (i === -1) return;
+        state.balance += state.inventory[i].value;
+        state.inventory.splice(i, 1);
+        save();
+        renderInventory();
+      });
+    });
+  }
+
+  function sellAllInventory() {
+    if (!state.inventory.length) return;
+    const sum = state.inventory.reduce((acc, item) => acc + item.value, 0);
+    state.inventory = [];
+    state.balance += sum;
+    save();
+    renderInventory();
+    toast(`Barchasi sotildi: +${sum} ⭐`);
+  }
+
+  function applyPromo(codeRaw) {
+    const code = String(codeRaw || '').trim().toUpperCase();
+    const reward = PROMO_CODES[code];
+    if (!reward) return toast("Noto‘g‘ri promo-kod!");
+    if (state.usedPromos.includes(code)) return toast("Bu promo-kod ishlatilgan!");
+
+    state.usedPromos.push(code);
+    state.balance += reward;
+    save();
+    toast(`+${reward} ⭐ qo‘shildi!`);
+  }
+
+  function renderGames() {
+    const info = document.getElementById('pepeStats');
+    if (info) {
+      info.textContent = `Lv.${state.tapLevel} | Kuch: +${state.tapPower} | Energiya: ${state.energy}/${state.maxEnergy}`;
+    }
+
+    const minesGrid = document.getElementById('minesGrid');
+    if (minesGrid) {
+      minesGrid.innerHTML = Array.from({ length: 25 }, (_, i) => {
+        const opened = state.mines.revealed.includes(i);
+        const isBomb = opened && state.mines.bombs.includes(i);
+        return `<button class="mine-cell ${opened ? (isBomb ? 'bomb' : 'safe') : ''}" data-mine="${i}">${opened ? (isBomb ? '💣' : '💎') : '?'}</button>`;
+      }).join('');
+      minesGrid.querySelectorAll('[data-mine]').forEach((btn) => {
+        btn.addEventListener('click', () => revealMine(Number(btn.dataset.mine)));
+      });
+    }
+  }
+
+  // --- EVENTS ---
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.Telegram?.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('spinBtn')?.addEventListener('click', () => spinCase(state.openMode));
+    document.getElementById('modeX1')?.addEventListener('click', () => { state.openMode = 1; save(); });
+    document.getElementById('modeX5')?.addEventListener('click', () => { state.openMode = 5; save(); });
+    document.getElementById('pepeTapBtn')?.addEventListener('click', tapPepe);
+    document.getElementById('pepeUpgradeBtn')?.addEventListener('click', upgradeTap);
+    document.getElementById('minesStartBtn')?.addEventListener('click', startMines);
+    document.getElementById('minesCashoutBtn')?.addEventListener('click', cashoutMines);
+    document.getElementById('matryoshkaStartBtn')?.addEventListener('click', startMatryoshka);
+    document.getElementById('matryoshkaOpenBtn')?.addEventListener('click', openMatryoshka);
+    document.getElementById('upgradeRunBtn')?.addEventListener('click', runUpgrade);
+    document.getElementById('sellAllBtn')?.addEventListener('click', sellAllInventory);
+
+    document.getElementById('promoApplyBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('promoInput');
+      applyPromo(inp?.value);
+      if (inp) inp.value = '';
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+
+    switchTab(state.tab || 'cases');
+    renderBalance();
+  });
+})();
 </script>
 </body>
 </html>
